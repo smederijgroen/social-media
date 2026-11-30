@@ -1,0 +1,1 @@
+{"name":"binnen2","deep":true,"url":"https://app.smederijpapendrecht.nl/embed/balustrade-binnen","wait":30000,"walk":[{"click":"Direct naar de 3D","wait":6000},{"click":"Alleen de trap","wait":10000,"hero":true},{"click":"Halve draai","wait":10000,"hero":true},{"click":"TRAP","exact":true,"wait":8000,"hero":true}]}
