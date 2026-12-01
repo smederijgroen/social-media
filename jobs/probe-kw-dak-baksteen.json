@@ -1,0 +1,10 @@
+{"name":"kw-dak","url":"https://app.smederijpapendrecht.nl/embed-kantoorwand.html?brand=vistamont","wait":30000,"walk":[
+{"click":"Rondom","exact":true,"wait":6000},
+{"click":"Hoek","exact":true,"hero":true,"wait":6000},
+{"click":"6. Dak","wait":4000},
+{"click":"Stalen dak met glas","hero":true,"wait":8000},
+{"click":"7. Interieur","wait":4000},
+{"click":"Baksteen","exact":true,"hero":true,"wait":7000},
+{"click":"Betonvloer","exact":true,"hero":true,"wait":7000},
+{"click":"Voor","exact":true,"hero":true,"wait":6000}
+]}
