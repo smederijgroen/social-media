@@ -1,0 +1,28 @@
+{"id": "vistamont-trap-glas", "type": "reel", "brand": "vistamont", "vh": 1000, "url": "https://app.smederijpapendrecht.nl/embed-balustrade.html?brand=vistamont", "cta": "vistamont.nl",
+"capture": [
+ {"orbit": {"dx": -3, "steps": 30}, "do": [{"click": "Trap", "exact": true}], "wait": 30000},
+ {"hero": true, "do": [{"click": "Uitzicht", "exact": true}], "wait": 8000},
+ {"do": [{"click": "Volgende", "exact": true}], "wait": 5000},
+ {"do": [{"click": "Volgende", "exact": true}], "wait": 5000},
+ {"hero": true, "do": [{"click": "Volgende", "exact": true, "pause": 1200}, {"click": "Buiten", "exact": true, "pause": 1500}, {"click": "Brons getint", "exact": true}], "wait": 7000},
+ {"hero": true, "do": [{"click": "Grijs getint", "exact": true}], "wait": 5000},
+ {"hero": true, "do": [{"click": "Mat (satijn)", "exact": true}], "wait": 5000},
+ {"hero": true, "do": [{"click": "Helder", "exact": true}], "wait": 5000},
+ {"hero": true, "do": [{"click": "Wit RAL 9016", "exact": true}], "wait": 5000},
+ {"hero": true, "do": [{"click": "Zwart RAL 9005", "exact": true}], "wait": 5000},
+ {"hero": true, "do": [{"click": "Volgende", "exact": true, "pause": 1200}, {"click": "Stuc wit", "exact": true}], "wait": 7000}
+],
+"play": [
+ {"c": 0, "text": "Glas langs je trap? Bekijk het eerst in 3D", "beats": 6},
+ {"c": 1, "text": "Zo loop je straks naar boven", "beats": 4},
+ {"c": 2, "text": "Vul de maten van je trap in", "beats": 3},
+ {"c": 3, "text": "Kies je systeem", "beats": 3},
+ {"c": 7, "text": "Helder", "beats": 3},
+ {"c": 4, "text": "Brons getint", "beats": 3},
+ {"c": 5, "text": "Grijs getint", "beats": 3},
+ {"c": 6, "text": "Mat satijn", "beats": 3},
+ {"c": 8, "text": "Profiel in wit", "beats": 3},
+ {"c": 9, "text": "Of in zwart", "beats": 3},
+ {"c": 10, "text": "Tegen een witte wand", "beats": 4},
+ {"end": true, "text": "Stel je eigen glasbalustrade samen", "beats": 7}
+], "musicStart": 47.9, "logoHeight": 130}
