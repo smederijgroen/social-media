@@ -23,15 +23,19 @@ function render(t){let i=0,st=0;while(i<S.length-1&&t>=st+S[i].dur){st+=S[i].dur
   h='<div style="position:absolute;inset:0;transform:'+a+';transform-origin:center">'+layer(S[i],lt,d,i)+'</div><div style="position:absolute;inset:0;opacity:'+op+';transform:'+b+'">'+layer(S[i+1],0,S[i+1].dur,i+1)+'</div>'}
  document.getElementById('root').innerHTML=h}
 window.preload=async()=>{const u=[LOGO];S.forEach(s=>{if(s.shot)u.push(s.shot);(s.frames||[]).forEach(f=>u.push(f))});await Promise.all(u.map(x=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=x;cache[x]=i})));await document.fonts.ready};window.renderAt=render;</script>`}
-(async()=>{const jobs=fs.readdirSync('jobs').filter(x=>x.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync('jobs/'+f))).filter(j=>j.type==='reel'&&!fs.existsSync(`output/${j.id}-reel.mp4`));if(!jobs.length)return;
+(async()=>{const TYPE=process.env.REEL_TYPE||'reel';const jobs=fs.readdirSync('jobs').filter(x=>x.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync('jobs/'+f))).filter(j=>j.type===TYPE&&!fs.existsSync(`output/${j.id}-reel.mp4`));if(!jobs.length)return;
  const b=await chromium.launch({args});
- for(const j of jobs){const tmp=path.resolve(`.tmp-${j.id}`);fs.mkdirSync(tmp,{recursive:true});const log=[];const c=await b.newContext({viewport:{width:540,height:j.vh||1000},deviceScaleFactor:2,isMobile:true,hasTouch:true});const p=await c.newPage();
-  await p.goto(j.url,{timeout:120000,waitUntil:'domcontentloaded'});await p.waitForTimeout(j.firstWait||25000);const shots=[];
+ for(const j of jobs){const tmp=path.resolve(`.tmp-${j.id}`);fs.mkdirSync(tmp,{recursive:true});const log=[];const shots=[];
+  // Blender-reel: beelden staan al klaar in .frames/<id>/<seq>_NNN.jpg
+  if(j.type==='blender'){const dir=path.resolve(`.frames/${j.id}`);const all=fs.existsSync(dir)?fs.readdirSync(dir).sort():[];
+   for(const s of j.capture){const fr=all.filter(f=>f.startsWith(s.seq+'_')).map(f=>'file://'+path.join(dir,f));if(!fr.length)log.push(`FOUT geen beelden voor ${s.seq}`);shots.push(fr.length>1?{frames:fr}:{shot:fr[0]});log.push(`reeks ${s.seq}: ${fr.length} beelden`)}}
+  else{const c=await b.newContext({viewport:{width:540,height:j.vh||1000},deviceScaleFactor:2,isMobile:true,hasTouch:true});const p=await c.newPage();
+  await p.goto(j.url,{timeout:120000,waitUntil:'domcontentloaded'});await p.waitForTimeout(j.firstWait||25000);
   for(let n=0;n<j.capture.length;n++){const s=j.capture[n];for(const a of(s.do||[])){try{await act(p,a)}catch(e){log.push(`FOUT ${n} ${e.message}`)}}await p.waitForTimeout(s.wait||4000);const o={ui:!s.hero&&!s.orbit};
    if(s.orbit){await onlyCanvas(p,true);await p.waitForTimeout(300);const cl=await canvasClip(p);const x0=cl.x+cl.width*.5,y0=cl.y+cl.height*.5;await p.mouse.move(x0,y0);await p.mouse.down();o.frames=[];const st=s.orbit.steps||28,dx=s.orbit.dx||-5;for(let k=0;k<st;k++){await p.mouse.move(x0+dx*k,y0);await p.waitForTimeout(130);const f=`${tmp}/c${n}_${k}.jpg`;await p.screenshot({path:f,type:'jpeg',quality:88,clip:cl});o.frames.push('file://'+f)}await p.mouse.up();await onlyCanvas(p,false)}
    else{let clip;if(s.hero){await onlyCanvas(p,true);await p.waitForTimeout(400);clip=await canvasClip(p)}const f=`${tmp}/c${n}.jpg`;await p.screenshot({path:f,type:'jpeg',quality:92,...(clip?{clip}:{})});if(s.hero)await onlyCanvas(p,false);o.shot='file://'+f}
    shots.push(o);log.push(`capture ${n} ok`)}
-  await c.close();
+  await c.close()}
   const BEAT=60/(j.bpm||123.05);const D=e=>e.beats?e.beats*BEAT:(e.dur||1.7);const seq=j.play.map(e=>e.blank?{blank:true,dur:.34}:e.end?{end:true,text:e.text,cta:j.cta,dur:D(e)}:{...shots[e.c],text:e.text,dur:D(e)});
   const html=`${tmp}/index.html`;fs.writeFileSync(html,page(j,seq));const v=await b.newPage({viewport:{width:1080,height:1920}});await v.goto('file://'+html,{waitUntil:'load'});await v.evaluate(()=>window.preload());
   const fps=30,N=Math.round(seq.reduce((a,s)=>a+s.dur,0)*fps);let outFrames=[];if(j.outro){const od=`${tmp}/o`;fs.mkdirSync(od);execFileSync(FF,['-loglevel','error','-i',j.outro.file,'-q:v','2','-r','30',`${od}/%04d.jpg`]);outFrames=fs.readdirSync(od).sort().map(f=>`${od}/${f}`)}const cardN=j.outro?Math.round((j.outro.hold||2)*fps):0;const dur=(N+outFrames.length+cardN)/fps;const out=`output/${j.id}-reel.mp4`,music=fs.existsSync('music/track.mp3')?'music/track.mp3':null;

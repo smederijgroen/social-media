@@ -1,0 +1,24 @@
+{"id": "vistamont-vide-blender-1", "type": "blender", "brand": "vistamont", "cta": "vistamont.nl", "fit": "cover",
+ "render": {"script": "vistamont_vide2.py", "res": "1080 1090", "samples": 40, "chunk": 9, "seqs": [
+  {"seq": "A", "shot": "A", "frames": 44},
+  {"seq": "B", "shot": "B", "frames": 30},
+  {"seq": "C", "shot": "C", "frames": 22},
+  {"seq": "D", "shot": "D", "frames": 22},
+  {"seq": "G", "shot": "G", "frames": 22},
+  {"seq": "E", "shot": "E", "frames": 30},
+  {"seq": "F", "shot": "F", "frames": 1},
+  {"seq": "F-grijs", "shot": "F", "glas": "grijs", "frames": 1},
+  {"seq": "F-mat", "shot": "F", "glas": "mat", "frames": 1}]},
+ "capture": [{"seq": "A"}, {"seq": "B"}, {"seq": "C"}, {"seq": "D"}, {"seq": "G"}, {"seq": "F"}, {"seq": "F-grijs"}, {"seq": "F-mat"}, {"seq": "E"}],
+ "play": [
+  {"c": 0, "text": "Frameloos glas langs je vide", "beats": 6},
+  {"c": 1, "text": "Het licht blijft gewoon doorkomen", "beats": 4},
+  {"c": 2, "text": "Alleen glas, geen spijlen", "beats": 3},
+  {"c": 3, "text": "Vrij zicht naar beneden", "beats": 3},
+  {"c": 4, "text": "Ook om de hoek", "beats": 3},
+  {"c": 5, "text": "Helder", "beats": 3},
+  {"c": 6, "text": "Grijs getint", "beats": 3},
+  {"c": 7, "text": "Of mat", "beats": 3},
+  {"c": 8, "text": "Bekijk het eerst in 3D", "beats": 4},
+  {"end": true, "text": "Stel je eigen glasbalustrade samen", "beats": 7}
+ ], "musicStart": 47.9, "logoHeight": 130}
