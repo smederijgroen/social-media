@@ -1,0 +1,10 @@
+{"name":"erfaf2","url":"https://app.smederijpapendrecht.nl/embed/poort-configurator","wait":30000,"walk":[
+{"click":"De complete erfafscheiding","wait":6000},
+{"click":"02 Sierwerk","wait":12000,"hero":true},
+{"click":"Hekwerk met inrijpoort en looppoort","exact":true,"wait":10000,"hero":true},
+{"click":"Verder naar Model","wait":8000,"hero":true},
+{"click":"PO Dordrecht","wait":8000,"hero":true},
+{"click":"PO Den Bosch","wait":8000,"hero":true},
+{"click":"PO Barendrecht","wait":8000,"hero":true},
+{"click":"Rustig openen","wait":7000,"hero":true}
+]}
