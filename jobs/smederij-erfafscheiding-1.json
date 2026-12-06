@@ -1,0 +1,27 @@
+{"id": "smederij-erfafscheiding-1", "type": "reel", "brand": "smederij", "logoHeight": 150, "vh": 1000, "url": "https://app.smederijpapendrecht.nl/embed/poort-configurator", "cta": "smederijpapendrecht.nl", "firstWait": 30000,
+"capture": [
+ {"wait": 500},
+ {"do": [{"click": "De complete erfafscheiding"}, {"pause": 6000}, {"click": "02 Sierwerk"}, {"pause": 10000}, {"click": "Hekwerk met inrijpoort en looppoort", "exact": true}], "wait": 10000},
+ {"hero": true, "do": [{"click": "Verder naar Model"}, {"pause": 8000}, {"wheel": -120, "times": 8}], "wait": 3000},
+ {"hero": true, "do": [{"wheel": -120, "times": 4}, {"pause": 1500}, {"click": "HK Dordrecht"}], "wait": 8000},
+ {"hero": true, "do": [{"click": "HK Wassenaar"}], "wait": 8000},
+ {"hero": true, "do": [{"click": "HK Utrecht"}], "wait": 8000},
+ {"hero": true, "do": [{"click": "HK Kampen"}], "wait": 8000},
+ {"hero": true, "do": [{"click": "HK Leiderdorp"}], "wait": 8000},
+ {"hero": true, "do": [{"wheel": -120, "times": 4}], "wait": 3000},
+ {"orbit": {"dx": -2.5, "steps": 30}, "wait": 2000},
+ {"hero": true, "do": [{"click": "Rustig openen"}], "wait": 7000}
+],
+"play": [
+ {"c": 9, "text": "Hek, poort en looppoort in één stijl? Bekijk het eerst in 3D", "beats": 6},
+ {"c": 1, "text": "Kies de complete erfafscheiding", "beats": 3},
+ {"c": 2, "text": "Hek, inrijpoort en looppoort", "beats": 4},
+ {"c": 3, "text": "Model Dordrecht", "beats": 3},
+ {"c": 4, "text": "Model Wassenaar", "beats": 3},
+ {"c": 5, "text": "Model Utrecht", "beats": 3},
+ {"c": 6, "text": "Model Kampen", "beats": 3},
+ {"c": 7, "text": "Model Leiderdorp", "beats": 3},
+ {"c": 8, "text": "Elk detail in beeld", "beats": 3},
+ {"c": 10, "text": "En zo gaat de poort open", "beats": 4},
+ {"end": true, "text": "Stel je eigen erfafscheiding samen", "beats": 7}
+], "musicStart": 47.9}
