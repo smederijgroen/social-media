@@ -1,0 +1,10 @@
+{"name":"erfafscheiding","url":"https://app.smederijpapendrecht.nl/embed/poort-configurator","wait":30000,"deep":false,"walk":[
+{"click":"Hekwerk met inrijpoort en looppoort","wait":12000,"hero":true},
+{"click":"Verder naar Model","wait":8000,"hero":true},
+{"click":"PO Dordrecht","wait":8000,"hero":true},
+{"click":"PO Barendrecht","wait":8000,"hero":true},
+{"click":"PO Den Bosch","wait":8000,"hero":true},
+{"click":"PO Laren","wait":8000,"hero":true},
+{"click":"PO Utrecht","wait":8000,"hero":true},
+{"click":"Rustig openen","wait":7000,"hero":true}
+]}
