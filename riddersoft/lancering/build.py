@@ -111,9 +111,9 @@ def s1(logo_mp4):
 # ---------- S2: herkomst ----------
 def s2(d, im):
     d.rectangle([WX, 470, WX + 6, 500], fill=BLUE)
-    spaced(d, (WX + 24, 470), "WAAR HET BEGON", font("inter-500", 26), STEEL, 4)
-    d.multiline_text((WX, 540), "Begonnen in\nonze eigen\nsmederij.", font=font("space-grotesk-500", 104), fill=WHITE, spacing=14)
-    d.multiline_text((WX, 930), "Wat daar werkt, bouwen we nu\nook voor andere vakbedrijven.", font=font("inter-400", 40), fill=MUTED, spacing=16)
+    spaced(d, (WX + 24, 470), "VOOR WIE", font("inter-500", 26), STEEL, 4)
+    d.multiline_text((WX, 540), "Gebouwd voor\nvakbedrijven.", font=font("space-grotesk-500", 104), fill=WHITE, spacing=14)
+    d.multiline_text((WX, 830), "Software die elke dag\nin de praktijk draait.", font=font("inter-400", 40), fill=MUTED, spacing=16)
 
 
 # ---------- S6: beloftes ----------

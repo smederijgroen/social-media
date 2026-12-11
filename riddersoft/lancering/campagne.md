@@ -20,19 +20,19 @@ Links staan steeds in de eerste reactie, niet in de post zelf (LinkedIn toont po
 
 ## Post 1: lancering (di 15 dec, 08:15, met film 1)
 
-Ik heb een smederij. En sinds kort ook een softwarestudio.
+Niemand kent Riddersoft nog. Dat klopt, we bestaan pas net.
 
-Dat lijkt een vreemde combinatie, maar er zit een reden achter.
+Nieuw als naam, niet nieuw in het werk.
 
-In mijn eigen bedrijf liep ik vast op de digitale kant. Ik wilde de website, de aanvragen en de offertes beter regelen. Dat heb ik zelf gebouwd:
+Wat wij bouwen, draait al elke dag in de praktijk:
 
 → websites met eigen beheer
 → 3D-configurators waarin de klant zelf samenstelt
-→ een offerte-app met klantportaal
+→ offerte-apps met klantportaal
 
-Die software draait nu elke dag in mijn eigen bedrijven. Daarna volgden websites en configurators voor onder meer een standbouwer en een aannemer.
+Onder meer bij een standbouwer, een aannemer en een leverancier van stalen deuren.
 
-Daar is Riddersoft uit ontstaan: websites, webapps, 3D-configurators en 3D-tekenwerk voor vakbedrijven.
+Riddersoft bundelt dat nu onder één naam: websites, webapps, 3D-configurators en 3D-tekenwerk voor vakbedrijven.
 
 Wat u van ons op papier krijgt:
 1. Vaste prijs vooraf
@@ -49,8 +49,8 @@ Waar gaat bij u de meeste tijd in zitten: de aanvraag, de offerte of de planning
 Eerste reactie: De gratis aanvraag-scan vraagt u hier aan: riddersoft.nl/aanvraag-scan
 
 Andere openingszinnen om uit te kiezen:
-- "De software die ik aan u verkoop, gebruik ik zelf elke dag in mijn smederij."
-- "Niemand kent Riddersoft nog. Dat klopt, we bestaan pas net."
+- "Uw klant wil zelf samenstellen. Uw website laat hem alleen een formulier invullen."
+- "Een nieuwe naam voor software die al elke dag draait."
 
 ---
 
