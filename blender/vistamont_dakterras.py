@@ -180,39 +180,66 @@ for nm_, c, s in [("Trim achter", ((AX0 + AX1) / 2, AY0 - 0.02, AH + 0.06), (AX1
 # terrasvloer
 box("Terras", ((AX0 + AX1) / 2, AY0 / 2, AH + 0.06), (AX1 - AX0 - 0.02, -AY0 - 0.02, 0.12), M_TEGEL, 0.002)
 
-def pui(name, wall, x0, x1, z0, z1, y, delen, diep=True):
-    """Stalen/aluminium schuifpui in de gevel op vlak y (gevel kijkt naar -y)."""
-    D = 3.4 if diep else 0.9
-    cut(wall, ((x0 + x1) / 2, y + D / 2 - 0.3, (z0 + z1) / 2), (x1 - x0 + (0.4 if diep else 0), D + 0.6, z1 - z0 + (0.3 if diep else 0)))
-    # kamer achter de pui: vloer, plafond, achterwand en zijwanden in licht stucwerk
-    cx, w, zc = (x0 + x1) / 2, x1 - x0 + (0.4 if diep else 0), (z0 + z1) / 2
-    hgt = z1 - z0 + (0.3 if diep else 0)
-    box(name + " vloer", (cx, y + D / 2 + 0.1, z0 - 0.01), (w, D, 0.02), M_EIKVLOER, 0)
-    box(name + " plafond", (cx, y + D / 2 + 0.1, z0 + hgt + 0.01), (w, D, 0.02), M_STUC, 0)
-    box(name + " achterwand", (cx, y + D + 0.05, zc), (w, 0.02, hgt + 0.4), M_BINNEN, 0)
+def pui(name, wall, x0, x1, z0, z1, y, delen, diep=True, raam=False, marge=0.8):
+    """Aluminium schuifpui of raam in de gevel op vlak y (gevel kijkt naar -y).
+    Opening alleen door de buitenmuur (dagkanten in baksteen), kozijn 10 cm terug in het gat,
+    daarachter een echte kamer met stucwerk, houten vloer en wat meubels."""
+    W = 0.3                                   # dikte buitenmuur
+    cut(wall, ((x0 + x1) / 2, y + W / 2 - 0.05, (z0 + z1) / 2), (x1 - x0, W + 0.1, z1 - z0))
+    D = 3.6 if diep else 1.2
+    rx0, rx1 = x0 - (marge if diep else 0.2), x1 + (marge if diep else 0.2)
+    rz0 = z0 if not raam else z0 - 0.9
+    rz1 = z1 + 0.3
+    cut(wall, ((rx0 + rx1) / 2, y + W + D / 2, (rz0 + rz1) / 2), (rx1 - rx0, D, rz1 - rz0))
+    cx, ry = (rx0 + rx1) / 2, y + W + D / 2
+    e = 0.004
+    box(name + " vloer", (cx, ry, rz0 + 0.01), (rx1 - rx0 - e, D - e, 0.02), M_EIKVLOER, 0)
+    box(name + " plafond", (cx, ry, rz1 - 0.01), (rx1 - rx0 - e, D - e, 0.02), M_STUC, 0)
+    box(name + " achterwand", (cx, y + W + D - 0.01 - e, (rz0 + rz1) / 2), (rx1 - rx0 - e, 0.02, rz1 - rz0 - e), M_BINNEN, 0)
     for sx in (-1, 1):
-        box(name + " zijwand", (cx + sx * w / 2, y + D / 2 + 0.1, zc), (0.02, D, hgt + 0.4), M_STUC, 0)
+        box(name + " zijwand", ((rx1 if sx > 0 else rx0) - sx * (0.01 + e), ry, (rz0 + rz1) / 2), (0.02, D - e, rz1 - rz0 - e), M_STUC, 0)
+    box(name + " binnenkant gevel", (cx, y + W + 0.01 + e, (rz0 + rz1) / 2), (rx1 - rx0 - e, 0.02, rz1 - rz0 - e), M_STUC, 0)
+    cut(bpy.data.objects[name + " binnenkant gevel"], ((x0 + x1) / 2, y + W, (z0 + z1) / 2), (x1 - x0, 0.2, z1 - z0))
     if diep:
-        box(name + " kast", (cx + 0.6, y + D - 0.25, z0 + 0.35), (1.8, 0.4, 0.7), M_EIKVLOER, 0.004)
-    for i in range(delen + 1):
-        xx = x0 + 0.03 + i * (x1 - x0 - 0.06) / delen
-        box(f"{name} stijl {i}", (xx, y + 0.08, (z0 + z1) / 2), (0.06, 0.08, z1 - z0), M_KOZIJN)
-    for zz in (z0 + 0.04, z1 - 0.04):
-        box(f"{name} regel", ((x0 + x1) / 2, y + 0.08, zz), (x1 - x0, 0.08, 0.08), M_KOZIJN)
-    box(name + " glas", ((x0 + x1) / 2, y + 0.1, (z0 + z1) / 2), (x1 - x0 - 0.1, 0.012, z1 - z0 - 0.1), M_RUIT, 0)
+        box(name + " dressoir", (cx + 0.9, y + W + D - 0.3, rz0 + 0.33), (2.0, 0.42, 0.62), M_EIKVLOER, 0.004)
+        box(name + " tafelblad", (cx - 0.6, y + W + 1.7, rz0 + 0.74), (1.8, 0.9, 0.04), M_EIKVLOER, 0.003)
+        for tx in (-1, 1):
+            box(name + " tafelpoot", (cx - 0.6 + tx * 0.8, y + W + 1.7, rz0 + 0.36), (0.06, 0.8, 0.72), M_KOZIJN, 0.003)
+    # kozijn: 10 cm terug in de opening
+    ky = y + 0.10; F = 0.06; KD = 0.07
+    box(name + " kozijn boven", ((x0 + x1) / 2, ky + KD / 2, z1 - F / 2), (x1 - x0, KD, F), M_KOZIJN, 0.002)
+    box(name + " kozijn onder", ((x0 + x1) / 2, ky + KD / 2, z0 + F / 2 * (1 if raam else 0.5)), (x1 - x0, KD, F if raam else F / 2), M_KOZIJN, 0.002)
+    for sx in (x0 + F / 2, x1 - F / 2):
+        box(name + " kozijn stijl", (sx, ky + KD / 2, (z0 + z1) / 2), (F, KD, z1 - z0), M_KOZIJN, 0.002)
+    # schuifdelen in twee sporen, met overlap bij de stijlen
+    ix0, ix1, iz0, iz1 = x0 + F, x1 - F, z0 + (F if raam else F / 2), z1 - F
+    pw = (ix1 - ix0) / delen; ov = 0.025; S = 0.045
+    for i in range(delen):
+        a = ix0 + i * pw - (ov if i > 0 else 0); b = ix0 + (i + 1) * pw + (ov if i < delen - 1 else 0)
+        yy = ky + (0.018 if i % 2 == 0 else 0.048)
+        for xx in (a + S / 2, b - S / 2):
+            box(f"{name} deel {i} stijl", (xx, yy, (iz0 + iz1) / 2), (S, 0.026, iz1 - iz0), M_KOZIJN, 0.002)
+        for zz in (iz0 + S / 2, iz1 - S / 2):
+            box(f"{name} deel {i} regel", ((a + b) / 2, yy, zz), (b - a, 0.026, S), M_KOZIJN, 0.002)
+        box(f"{name} deel {i} glas", ((a + b) / 2, yy, (iz0 + iz1) / 2), (b - a - 2 * S + 0.01, 0.008, iz1 - iz0 - 2 * S + 0.01), M_RUIT, 0)
+    if raam:
+        # aluminium waterslag onder het raam
+        box(name + " waterslag", ((x0 + x1) / 2, y + 0.04, z0 - 0.01), (x1 - x0 + 0.06, 0.13, 0.03), M_TRIM, 0.003)
+    else:
+        box(name + " dorpel", ((x0 + x1) / 2, y + 0.06, z0 - 0.005), (x1 - x0, 0.16, 0.03), M_TRIM, 0.003)
 
-pui("Pui aanbouw", aanbouw, -2.9, 2.3, 0.02, 2.55, AY0, 4)
-pui("Pui terras", huis, -2.6, 1.4, TV, TV + 2.4, 0.0, 3)
-pui("Raam rechts boven", huis, 2.2, 3.8, TV + 0.6, TV + 2.4, 0.0, 2, diep=False)
-pui("Raam beneden rechts", huis, 3.35, 4.2, 0.5, 2.5, 0.0, 1, diep=False)
+pui("Pui aanbouw", aanbouw, -2.8, 2.2, 0.02, 2.5, AY0, 4, marge=0.45)
+pui("Pui terras", huis, -2.5, 1.3, TV, TV + 2.35, 0.0, 3)
+pui("Raam rechts boven", huis, 2.3, 3.7, TV + 0.75, TV + 2.35, 0.0, 2, diep=False, raam=True)
+pui("Raam beneden rechts", huis, 3.4, 4.2, 0.6, 2.4, 0.0, 1, diep=False, raam=True)
 # binnenlicht
 bpy.ops.object.light_add(type="AREA", location=(-0.6, 1.4, TV + 2.2), rotation=(0, 0, 0))
-l = bpy.context.object.data; l.energy = 55; l.size = 2.5; l.color = (1.0, 0.82, 0.6); bpy.context.object.visible_camera = False; bpy.context.object.visible_glossy = False
+l = bpy.context.object.data; l.energy = 30; l.size = 2.5; l.color = (1.0, 0.82, 0.6); bpy.context.object.visible_camera = False; bpy.context.object.visible_glossy = False
 bpy.ops.object.light_add(type="AREA", location=(-0.3, AY0 + 1.6, 2.5), rotation=(0, 0, 0))
-l = bpy.context.object.data; l.energy = 70; l.size = 3; l.color = (1.0, 0.82, 0.6); bpy.context.object.visible_camera = False; bpy.context.object.visible_glossy = False
+l = bpy.context.object.data; l.energy = 40; l.size = 3; l.color = (1.0, 0.82, 0.6); bpy.context.object.visible_camera = False; bpy.context.object.visible_glossy = False
 
 # ---------- tuin ----------
-box("Gazon", (0, -14, -0.03), (40, 24, 0.06), M_GRAS, 0)
+box("Gazon", (0, -6, -0.03), (40, 40, 0.06), M_GRAS, 0)
 box("Verte", (0, -60, -0.05), (300, 70, 0.06), principled("Verte gras", (0.16, 0.24, 0.09), 0.9), 0)
 box("Patio", ((AX0 + AX1) / 2, AY0 - 1.6, 0.0), (AX1 - AX0 + 1.6, 3.2, 0.04), M_PATIO, 0)
 for sx in (-1, 1):
@@ -316,15 +343,15 @@ world.node_tree.nodes["Background"].inputs[1].default_value = 1.0
 # ---------- camera's ----------
 SHOTS = {
     # hook: op het terras, rustig naar het glas toe, uitzicht over de tuin
-    "A": (50, [((-3.0, -2.2, TV + 1.3), (0.8, -6.5, TV + 0.1), 24), ((-2.95, -3.0, TV + 1.25), (1.2, -7.2, TV + 0.0), 24)]),
+    "A": (60, [((-3.0, -2.2, TV + 1.3), (0.8, -6.5, TV + 0.1), 24), ((-2.95, -3.0, TV + 1.25), (1.2, -7.2, TV + 0.0), 24)]),
     # vanuit de tuin: woning met dakterras, zijwaarts schuivend
-    "B": (36, [((-5.2, -12.5, 1.6), (-0.2, -1.5, 3.2), 32), ((-3.2, -12.0, 1.6), (-0.2, -1.5, 3.25), 32)]),
+    "B": (44, [((-5.2, -12.5, 1.6), (-0.2, -1.5, 3.2), 32), ((-3.2, -12.0, 1.6), (-0.2, -1.5, 3.25), 32)]),
     # detail: hoek van glas en profiel
-    "C": (26, [((X1 - 0.85, Y0 - 0.55, TV + 0.55), (X1, Y0, TV + 0.25), 50), ((X1 - 0.6, Y0 - 0.7, TV + 0.5), (X1, Y0, TV + 0.25), 50)]),
+    "C": (36, [((X1 - 0.85, Y0 - 0.55, TV + 0.55), (X1, Y0, TV + 0.25), 50), ((X1 - 0.6, Y0 - 0.7, TV + 0.5), (X1, Y0, TV + 0.25), 50)]),
     # zittend uitzicht vanaf de bank
-    "D": (26, [((-1.75, -1.05, TV + 1.12), (-1.0, -9.0, TV - 0.4), 26), ((-1.35, -1.1, TV + 1.12), (-0.5, -9.0, TV - 0.4), 26)]),
+    "D": (44, [((-1.75, -1.05, TV + 1.12), (-1.0, -9.0, TV - 0.4), 26), ((-1.35, -1.1, TV + 1.12), (-0.5, -9.0, TV - 0.4), 26)]),
     # van bovenaf, langzaam draaiend
-    "E": (36, [((-4.2, -8.0, 11.5), (-0.3, -2.0, TV), 30), ((1.6, -9.0, 11.5), (-0.3, -2.0, TV), 30)]),
+    "E": (44, [((-4.2, -8.0, 11.5), (-0.3, -2.0, TV), 30), ((1.6, -9.0, 11.5), (-0.3, -2.0, TV), 30)]),
     # stilstaand beeld voor glas- en profielvarianten
     "F": (1, [((3.6, -7.6, 4.3), (-0.4, -2.3, TV + 0.5), 30)]),
 }

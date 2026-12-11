@@ -1,0 +1,160 @@
+{
+ "id": "vistamont-dakterras-blender-2",
+ "type": "blender",
+ "brand": "vistamont",
+ "cta": "vistamont.nl",
+ "fit": "cover",
+ "render": {
+  "script": "vistamont_dakterras.py",
+  "res": "1080 1090",
+  "samples": 32,
+  "chunk": 9,
+  "seqs": [
+   {
+    "seq": "A",
+    "shot": "A",
+    "frames": 60
+   },
+   {
+    "seq": "B",
+    "shot": "B",
+    "frames": 44
+   },
+   {
+    "seq": "C",
+    "shot": "C",
+    "frames": 36
+   },
+   {
+    "seq": "D",
+    "shot": "D",
+    "frames": 44
+   },
+   {
+    "seq": "E",
+    "shot": "E",
+    "frames": 44
+   },
+   {
+    "seq": "F",
+    "shot": "F",
+    "frames": 1
+   },
+   {
+    "seq": "F-grijs",
+    "shot": "F",
+    "glas": "grijs",
+    "frames": 1
+   },
+   {
+    "seq": "F-brons",
+    "shot": "F",
+    "glas": "brons",
+    "frames": 1
+   },
+   {
+    "seq": "F-mat",
+    "shot": "F",
+    "glas": "mat",
+    "frames": 1
+   },
+   {
+    "seq": "F-wit",
+    "shot": "F",
+    "profiel": "wit",
+    "frames": 1
+   }
+  ]
+ },
+ "capture": [
+  {
+   "seq": "A"
+  },
+  {
+   "seq": "B"
+  },
+  {
+   "seq": "C"
+  },
+  {
+   "seq": "D"
+  },
+  {
+   "seq": "F"
+  },
+  {
+   "seq": "F-grijs"
+  },
+  {
+   "seq": "F-brons"
+  },
+  {
+   "seq": "F-mat"
+  },
+  {
+   "seq": "F-wit"
+  },
+  {
+   "seq": "E"
+  }
+ ],
+ "play": [
+  {
+   "c": 0,
+   "text": "Een dakterras met vrij uitzicht",
+   "beats": 8
+  },
+  {
+   "c": 1,
+   "text": "Alleen glas, geen spijlen",
+   "beats": 6
+  },
+  {
+   "c": 2,
+   "text": "Strak afgewerkt",
+   "beats": 5
+  },
+  {
+   "c": 3,
+   "text": "Ook zittend kijk je over de tuin",
+   "beats": 6
+  },
+  {
+   "c": 4,
+   "text": "Helder",
+   "beats": 4
+  },
+  {
+   "c": 5,
+   "text": "Grijs getint",
+   "beats": 4
+  },
+  {
+   "c": 6,
+   "text": "Brons getint",
+   "beats": 4
+  },
+  {
+   "c": 7,
+   "text": "Of mat",
+   "beats": 4
+  },
+  {
+   "c": 8,
+   "text": "Profiel in wit",
+   "beats": 4
+  },
+  {
+   "c": 9,
+   "text": "Bekijk het eerst in 3D",
+   "beats": 6
+  },
+  {
+   "end": true,
+   "text": "Stel je eigen glasbalustrade samen",
+   "beats": 7
+  }
+ ],
+ "musicStart": 47.9,
+ "logoHeight": 130
+}
