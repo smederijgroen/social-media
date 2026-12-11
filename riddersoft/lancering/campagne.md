@@ -22,17 +22,15 @@ Links staan steeds in de eerste reactie, niet in de post zelf (LinkedIn toont po
 
 Niemand kent Riddersoft nog. Dat klopt, we bestaan pas net.
 
-Nieuw als naam, niet nieuw in het werk.
+Riddersoft bouwt websites, webapps, 3D-configurators en 3D-tekenwerk voor vakbedrijven.
 
-Wat wij bouwen, draait al elke dag in de praktijk:
+Wij werken met de nieuwste technieken: 3D in de browser, AI en koppelingen tussen uw systemen. Wat vandaag kan, bouwen we vandaag.
 
-→ websites met eigen beheer
-→ 3D-configurators waarin de klant zelf samenstelt
-→ offerte-apps met klantportaal
+Maar wij komen zelf uit de technische wereld. Wij weten hoe een werkplaats draait, wat een maatvoering is en waarom een offerte moet kloppen. Daardoor denken wij mee over uw product en uw proces, en niet alleen over uw website.
 
-Onder meer bij een standbouwer, een aannemer en een leverancier van stalen deuren.
+U praat bij ons direct met degene die het bouwt.
 
-Riddersoft bundelt dat nu onder één naam: websites, webapps, 3D-configurators en 3D-tekenwerk voor vakbedrijven.
+Onze websites en configurators draaien al elke dag in de praktijk, onder meer bij een standbouwer, een aannemer en een leverancier van stalen deuren.
 
 Wat u van ons op papier krijgt:
 1. Vaste prijs vooraf
@@ -49,8 +47,8 @@ Waar gaat bij u de meeste tijd in zitten: de aanvraag, de offerte of de planning
 Eerste reactie: De gratis aanvraag-scan vraagt u hier aan: riddersoft.nl/aanvraag-scan
 
 Andere openingszinnen om uit te kiezen:
-- "Uw klant wil zelf samenstellen. Uw website laat hem alleen een formulier invullen."
-- "Een nieuwe naam voor software die al elke dag draait."
+- "De nieuwste technieken, gebouwd door mensen die zelf uit de techniek komen."
+- "Een softwarebouwer die weet wat een maatvoering is. Dat scheelt uitleg."
 
 ---
 
