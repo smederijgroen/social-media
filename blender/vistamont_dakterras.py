@@ -302,7 +302,7 @@ def loungebank(c, L, D):
 loungebank((-1.2, -0.72, TV), 2.3, 0.95)
 imp("coffee_table_round_01", (0.0, -1.95, TV), scale=0.72)
 imp("ceramic_vase_02", (0.15, -1.9, TV + 0.35))
-imp("modern_arm_chair_01", (1.15, -2.2, TV), rot=math.radians(110))
+imp("modern_arm_chair_01", (1.2, -2.1, TV), rot=math.radians(280))
 imp("planter_box_02", (2.25, -0.45, TV), rot=0)
 imp("shrub_04", (2.25, -0.45, TV + 0.38), scale=1.6)
 imp("potted_plant_01", (-3.0, -0.6, TV), rot=1.0, scale=0.85)
