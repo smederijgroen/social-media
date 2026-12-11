@@ -1,0 +1,30 @@
+{"id": "vistamont-dakterras-3d", "type": "reel", "brand": "vistamont", "vh": 1000, "url": "https://app.smederijpapendrecht.nl/embed-balustrade.html?brand=vistamont", "cta": "vistamont.nl",
+"capture": [
+ {"orbit": {"dx": -4, "steps": 30}, "do": [{"click": "Dakterras", "exact": true}], "wait": 30000},
+ {"hero": true, "do": [{"click": "Uitzicht", "exact": true}], "wait": 8000},
+ {"hero": true, "do": [{"click": "Detail", "exact": true}], "wait": 8000},
+ {"do": [{"click": "Buiten", "exact": true, "pause": 1500}, {"click": "Volgende", "exact": true}], "wait": 5000},
+ {"do": [{"click": "Volgende", "exact": true}], "wait": 5000},
+ {"hero": true, "do": [{"click": "Volgende", "exact": true, "pause": 1200}, {"click": "Uitzicht", "exact": true, "pause": 1500}, {"click": "Brons getint", "exact": true}], "wait": 7000},
+ {"hero": true, "do": [{"click": "Grijs getint", "exact": true}], "wait": 5000},
+ {"hero": true, "do": [{"click": "Mat (satijn)", "exact": true}], "wait": 5000},
+ {"hero": true, "do": [{"click": "Helder", "exact": true}], "wait": 5000},
+ {"hero": true, "do": [{"click": "Wit RAL 9016", "exact": true, "pause": 1200}, {"click": "Buiten", "exact": true}], "wait": 6000},
+ {"hero": true, "do": [{"click": "Zwart RAL 9005", "exact": true}], "wait": 5000},
+ {"hero": true, "do": [{"click": "Boven", "exact": true}], "wait": 7000}
+],
+"play": [
+ {"c": 1, "text": "Glas op je dakterras? Bekijk het eerst in 3D", "beats": 6},
+ {"c": 0, "text": "Zo staat het op je huis", "beats": 4},
+ {"c": 2, "text": "Elk detail in beeld", "beats": 3},
+ {"c": 3, "text": "Kies je vorm en maten", "beats": 3},
+ {"c": 4, "text": "Kies je systeem", "beats": 3},
+ {"c": 8, "text": "Helder", "beats": 3},
+ {"c": 5, "text": "Brons getint", "beats": 3},
+ {"c": 6, "text": "Grijs getint", "beats": 3},
+ {"c": 7, "text": "Mat satijn", "beats": 3},
+ {"c": 9, "text": "Profiel in wit", "beats": 3},
+ {"c": 10, "text": "Of in zwart", "beats": 3},
+ {"c": 11, "text": "Ook van bovenaf", "beats": 4},
+ {"end": true, "text": "Stel je eigen glasbalustrade samen", "beats": 7}
+], "musicStart": 47.9, "logoHeight": 130}
