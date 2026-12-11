@@ -6,7 +6,7 @@ Status: concept, wacht op akkoord van Laurens. Er is nog niets geplaatst of inge
 
 | Nr | Datum | Tijd | Wat | Beeld | Blog erbij |
 |---|---|---|---|---|---|
-| 1 | di 15 dec 2026 | 08:15 | Lancering: wie is Riddersoft | Film 1 (klaar, 31 s) | |
+| 1 | di 15 dec 2026 | 08:15 | Lancering: dit is Riddersoft | Film 1 (klaar, 31 s) | |
 | 2 | do 17 dec 2026 | 11:30 | Aanvragen die compleet binnenkomen | Configuratorbeeld | Blog 1 |
 | 3 | di 22 dec 2026 | 08:15 | Vier beloftes op papier | Beeld "Vier beloftes" | |
 | | 23 dec t/m 4 jan | | Rust rond de feestdagen | | |
@@ -20,9 +20,9 @@ Links staan steeds in de eerste reactie, niet in de post zelf (LinkedIn toont po
 
 ## Post 1: lancering (di 15 dec, 08:15, met film 1)
 
-Niemand kent Riddersoft nog. Dat klopt, we bestaan pas net.
+De nieuwste technieken, gebouwd door mensen die zelf uit de techniek komen.
 
-Riddersoft bouwt websites, webapps, 3D-configurators en 3D-tekenwerk voor vakbedrijven.
+Dat is Riddersoft: websites, webapps, 3D-configurators en 3D-tekenwerk voor vakbedrijven.
 
 Wij werken met de nieuwste technieken: 3D in de browser, AI en koppelingen tussen uw systemen. Wat vandaag kan, bouwen we vandaag.
 
@@ -47,7 +47,7 @@ Waar gaat bij u de meeste tijd in zitten: de aanvraag, de offerte of de planning
 Eerste reactie: De gratis aanvraag-scan vraagt u hier aan: riddersoft.nl/aanvraag-scan
 
 Andere openingszinnen om uit te kiezen:
-- "De nieuwste technieken, gebouwd door mensen die zelf uit de techniek komen."
+- "Vooruitstrevend in techniek, persoonlijk in contact."
 - "Een softwarebouwer die weet wat een maatvoering is. Dat scheelt uitleg."
 
 ---
