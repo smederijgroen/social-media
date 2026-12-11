@@ -11,7 +11,7 @@ for f in sorted(glob.glob("jobs/blender-*.json")):
         for a in range(1, n + 1, ch):
             b = min(n, a + ch - 1)
             parts.append({"id": j["id"], "key": f"p{len(parts)}", "script": r["script"], "shot": s["shot"],
-                          "glas": s.get("glas", "helder"), "frames": f"{a}-{b}", "res": r.get("res", "1080 1090"),
+                          "glas": s.get("glas", "helder"), "profiel": s.get("profiel", "zwart"), "frames": f"{a}-{b}", "res": r.get("res", "1080 1090"),
                           "samples": r.get("samples", 40)})
 print("matrix=" + json.dumps(parts))
 print("any=" + ("true" if parts else "false"))
