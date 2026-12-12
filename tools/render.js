@@ -3,13 +3,18 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
 const logos={dvs:'dvs',smederij:'smederij',vistamont:'vistamont'};
 const b64=f=>'data:image/png;base64,'+fs.readFileSync(f).toString('base64');
 const esc=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-function html(j,w,h){const logo=b64(`logos/${logos[j.brand]}-logo-transparant-zwart.png`);const story=h>1400;const top=story?250:190,ph=story?1240:930;
+// Foto vult altijd het hele beeld (geen witte balken boven/onder; wens Laurens dec 2026).
+// Logo (wit) bovenaan en de regel onderaan liggen op een zachte donkere verloop over de foto.
+// Optioneel per job: position / size (post) en storyPosition / storySize (verhaal).
+function html(j,w,h){const logo=b64(`logos/${logos[j.brand]}-logo-transparant-wit.png`);const story=h>1400;
+const pos=(story&&j.storyPosition)||j.position||'center',size=(story&&j.storySize)||(!story&&j.size)||'cover';
 return `<!doctype html><meta charset=utf-8><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel=stylesheet><style>
-*{margin:0;box-sizing:border-box}body{width:${w}px;height:${h}px;background:#f7f5f1;position:relative;overflow:hidden;font-family:Inter,sans-serif;color:#111}
-.logo{position:absolute;top:${story?80:36}px;left:0;right:0;text-align:center}.logo img{height:${story?140:124}px}
-.p{position:absolute;left:0;right:0;top:${top}px;height:${ph}px;background:url("${j.image}") ${j.position||'center'}/cover;border-top:1px solid #b08d57;border-bottom:1px solid #b08d57}
-.b{position:absolute;left:0;right:0;top:${top+ph+(story?60:44)}px;text-align:center}.l{width:64px;height:2px;background:#b08d57;margin:0 auto 26px}
-.t{font-size:${story?26:24}px;letter-spacing:.3em;font-weight:500;padding-left:.3em}</style><div class=logo><img src="${logo}"></div><div class=p></div><div class=b><div class=l></div><div class=t>${esc(j.line).toUpperCase()}</div></div>`}
+*{margin:0;box-sizing:border-box}body{width:${w}px;height:${h}px;background:#111 url("${j.image}") ${pos}/${size} no-repeat;position:relative;overflow:hidden;font-family:Inter,sans-serif;color:#fff}
+.gt{position:absolute;left:0;right:0;top:0;height:${story?520:380}px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0))}
+.gb{position:absolute;left:0;right:0;bottom:0;height:${story?620:420}px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.65))}
+.logo{position:absolute;top:${story?150:44}px;left:0;right:0;text-align:center}.logo img{height:${story?150:128}px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+.b{position:absolute;left:0;right:0;bottom:${story?300:74}px;text-align:center}.l{width:64px;height:2px;background:#b08d57;margin:0 auto 26px}
+.t{font-size:${story?30:28}px;letter-spacing:.3em;font-weight:500;padding-left:.3em;text-shadow:0 2px 10px rgba(0,0,0,.45)}</style><div class=gt></div><div class=gb></div><div class=logo><img src="${logo}"></div><div class=b><div class=l></div><div class=t>${esc(j.line).toUpperCase()}</div></div>`}
 (async()=>{const b=await chromium.launch();const done=[];
 for(const f of fs.readdirSync('jobs').filter(x=>x.endsWith('.json'))){const j=JSON.parse(fs.readFileSync('jobs/'+f));
  if(j.type==='crop'){ // losse foto's 4:5 bijsnijden als JPEG (Instagram-carrousel)
