@@ -51,8 +51,8 @@ def main(R, logo_mp4, eind=None):
     run(["-i", C1, "-vf", f"fps={FPS},format=yuv420p"], f"{OUT}/c1.mp4"); run(["-i", C2, "-vf", f"fps={FPS},format=yuv420p"], f"{OUT}/c2.mp4")
     parts = ["a_tail", "b_head", "c1", "c2"]
     if eind:  # AI-eindbeeld: rustige overvloei + langzame zoom
-        run(["-loop", "1", "-t", "5", "-framerate", str(FPS), "-i", eind, "-vf",
-             f"scale=1296:1620,zoompan=z='1.0+0.0004*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=150:s={W}x{H}:fps={FPS},format=yuv420p"], f"{OUT}/eind.mp4")
+        run(["-i", eind, "-vf",
+             f"scale=2160:2700,zoompan=z='1.0+0.0004*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=150:s={W}x{H}:fps={FPS},format=yuv420p"], f"{OUT}/eind.mp4")
     open(f"{OUT}/ab.txt", "w").write("".join(f"file '{OUT}/{p}.mp4'\n" for p in parts))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{OUT}/ab.txt", "-c", "copy", f"{OUT}/ab.mp4"], check=True)
     src = f"{OUT}/ab.mp4"
