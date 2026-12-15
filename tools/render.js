@@ -5,11 +5,11 @@ const b64=f=>'data:image/png;base64,'+fs.readFileSync(f).toString('base64');
 const esc=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 // Foto vult altijd het hele beeld (geen witte balken boven/onder; wens Laurens dec 2026).
 // Logo (wit) bovenaan en de regel onderaan liggen op een zachte donkere verloop over de foto.
-// Optioneel per job: position / size (post) en storyPosition / storySize (verhaal).
+// Optioneel per job: position / size (post) en storyPosition / storySize / storyImage (verhaal).
 function html(j,w,h){const logo=b64(`logos/${logos[j.brand]}-logo-transparant-wit.png`);const story=h>1400;
 const pos=(story&&j.storyPosition)||j.position||'center',size=(story&&j.storySize)||(!story&&j.size)||'cover';
 return `<!doctype html><meta charset=utf-8><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel=stylesheet><style>
-*{margin:0;box-sizing:border-box}body{width:${w}px;height:${h}px;background:#111 url("${j.image}") ${pos}/${size} no-repeat;position:relative;overflow:hidden;font-family:Inter,sans-serif;color:#fff}
+*{margin:0;box-sizing:border-box}body{width:${w}px;height:${h}px;background:#111 url("${(story&&j.storyImage)||j.image}") ${pos}/${size} no-repeat;position:relative;overflow:hidden;font-family:Inter,sans-serif;color:#fff}
 .gt{position:absolute;left:0;right:0;top:0;height:${story?520:380}px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0))}
 .gb{position:absolute;left:0;right:0;bottom:0;height:${story?620:420}px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.65))}
 .logo{position:absolute;top:${story?150:44}px;left:0;right:0;text-align:center}.logo img{height:${story?150:128}px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
