@@ -1,0 +1,385 @@
+# Vistamont: frameloze glasbalustrade op een balkon aan de achtergevel (eerste verdieping), daglicht.
+# Afgeleid van vistamont_dakterras.py; zelfde CC0-modellen, -texturen en -HDRI van Poly Haven (map assets/ en tex/).
+# Gebruik: python3.11 vistamont_balkon.py --shot P1 --frames 1-1 --res 1080 1350 --samples 64 --out map
+# Fotorealistisch met Cycles, CC0-modellen, -texturen en -HDRI van Poly Haven (map assets/ en tex/).
+# Gebruik: python3.11 vistamont_dakterras.py --shot A --frames 1-50 --res 1080 1090 --samples 40 --out map
+#          opties: --glas helder|grijs|brons|mat  --profiel zwart|wit
+import bpy, math, os, sys, logging, random
+from mathutils import Vector
+logging.disable(logging.CRITICAL)
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+A = os.path.join(HERE, "assets")
+TEX = os.path.join(HERE, "tex")
+
+argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+def arg(name, n=1, default=None):
+    if name in argv:
+        i = argv.index(name); v = argv[i + 1:i + 1 + n]
+        return v if n > 1 else v[0]
+    return default
+
+SHOT = arg("--shot", default="A")
+GLAS = arg("--glas", default="helder")
+PROFIEL_KLEUR = arg("--profiel", default="zwart")
+RES = [int(x) for x in arg("--res", 2, ["1080", "1090"])]
+SAMPLES = int(arg("--samples", default="40"))
+OUT = arg("--out", default=os.path.join(HERE, "render"))
+FR = arg("--frames", default=None)
+random.seed(7)
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc = bpy.context.scene
+
+# ---------- materialen ----------
+def principled(name, color=(0.8, 0.8, 0.8), rough=0.5, metal=0.0, **kw):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*color, 1)
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Metallic"].default_value = metal
+    for k, v in kw.items(): b.inputs[k].default_value = v
+    return m
+
+def pbr(name, folder, size, rot=0.0, tint=None, rough_mul=1.0, sat=1.0, nstr=0.6):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (1 / size, 1 / size, 1 / size)
+    mp.inputs["Rotation"].default_value = (0, 0, rot)
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    d = os.path.join(A, folder, "textures")
+    def img(kind, colour=False):
+        f = [x for x in os.listdir(d) if f"_{kind}_" in x]
+        if not f: return None
+        n = nt.nodes.new("ShaderNodeTexImage"); n.projection = "BOX"; n.projection_blend = 0.2
+        n.image = bpy.data.images.load(os.path.join(d, f[0]))
+        if not colour: n.image.colorspace_settings.name = "Non-Color"
+        nt.links.new(mp.outputs[0], n.inputs["Vector"]); return n
+    dif = img("diff", True); out = dif.outputs["Color"]
+    if sat != 1.0:
+        hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = sat
+        nt.links.new(out, hs.inputs["Color"]); out = hs.outputs["Color"]
+    if tint:
+        mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "MULTIPLY"
+        mix.inputs[0].default_value = 1; mix.inputs[7].default_value = (*tint, 1)
+        nt.links.new(out, mix.inputs[6]); out = mix.outputs[2]
+    nt.links.new(out, b.inputs["Base Color"])
+    r = img("rough"); rout = r.outputs["Color"] if r else None
+    if r is None:
+        arm = img("arm")
+        if arm:
+            sep = nt.nodes.new("ShaderNodeSeparateColor"); nt.links.new(arm.outputs["Color"], sep.inputs[0]); rout = sep.outputs[1]
+    if rout is not None:
+        mt = nt.nodes.new("ShaderNodeMath"); mt.operation = "MULTIPLY"; mt.inputs[1].default_value = rough_mul
+        nt.links.new(rout, mt.inputs[0]); nt.links.new(mt.outputs[0], b.inputs["Roughness"])
+    n = img("nor_gl")
+    if n:
+        nm = nt.nodes.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = nstr
+        nt.links.new(n.outputs["Color"], nm.inputs["Color"]); nt.links.new(nm.outputs[0], b.inputs["Normal"])
+    return m
+
+M_BAKSTEEN = pbr("Baksteen", "brick_wall_10", 2.0, sat=0.75, tint=(1.25, 1.12, 1.0))
+def tegels(name, size=0.6):
+    """Keramische terrastegels 60x60 in licht betongrijs, met smalle voeg en kleine kleurverschillen."""
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    bt = nt.nodes.new("ShaderNodeTexBrick")
+    bt.offset = 0.0; bt.squash = 1.0
+    bt.inputs["Scale"].default_value = 1.0
+    bt.inputs["Mortar Size"].default_value = 0.004
+    bt.inputs["Mortar Smooth"].default_value = 0.3
+    bt.inputs["Bias"].default_value = 0.0
+    bt.inputs["Brick Width"].default_value = size
+    bt.inputs["Row Height"].default_value = size
+    bt.inputs["Color1"].default_value = (0.6, 0.57, 0.53, 1)
+    bt.inputs["Color2"].default_value = (0.55, 0.52, 0.48, 1)
+    bt.inputs["Mortar"].default_value = (0.22, 0.22, 0.21, 1)
+    nt.links.new(tc.outputs["Object"], bt.inputs["Vector"])
+    nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 18; nz.inputs["Detail"].default_value = 8
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "OVERLAY"
+    mix.inputs[0].default_value = 0.25
+    nt.links.new(bt.outputs["Color"], mix.inputs[6]); nt.links.new(nz.outputs["Fac"], mix.inputs[7])
+    nt.links.new(mix.outputs[2], b.inputs["Base Color"])
+    rr = nt.nodes.new("ShaderNodeMapRange"); rr.inputs[3].default_value = 0.55; rr.inputs[4].default_value = 0.8
+    nt.links.new(nz.outputs["Fac"], rr.inputs[0]); nt.links.new(rr.outputs[0], b.inputs["Roughness"])
+    bm = nt.nodes.new("ShaderNodeBump"); bm.inputs["Strength"].default_value = 0.4
+    nt.links.new(bt.outputs["Fac"], bm.inputs["Height"]); nt.links.new(bm.outputs[0], b.inputs["Normal"])
+    return m
+M_TEGEL = tegels("Terrastegels")
+M_PATIO = pbr("Patio", "concrete_pavers", 1.8, tint=(0.95, 0.94, 0.92))
+M_GRAS = pbr("Gazon", "aerial_grass_rock", 4.0, tint=(0.75, 0.95, 0.6), sat=1.1)
+M_HOUT = pbr("Schutting", "wood_planks_grey", 1.6, rot=math.pi / 2, tint=(0.42, 0.4, 0.38))
+M_TRIM = principled("Daktrim", (0.03, 0.03, 0.032), 0.4, 0.8)
+M_KOZIJN = principled("Kozijn", (0.025, 0.025, 0.027), 0.4, 0.6)
+M_PROF = principled("Profiel", (0.02, 0.02, 0.022) if PROFIEL_KLEUR == "zwart" else (0.88, 0.88, 0.87), 0.35, 0.6)
+M_STUC = principled("Stuc dagkant", (0.86, 0.85, 0.82), 0.8)
+M_BINNEN = principled("Binnen", (0.8, 0.77, 0.72), 0.8)
+M_EIKVLOER = pbr("Eiken binnen", "wood_planks_grey", 1.4, tint=(1.3, 1.05, 0.8))
+M_KUSSEN = principled("Kussen", (0.78, 0.74, 0.66), 0.95, **{"Sheen Weight": 0.5})
+M_PLAID = principled("Plaid", (0.42, 0.36, 0.28), 1.0, **{"Sheen Weight": 0.8})
+
+glas = {"helder": ((0.97, 0.99, 0.98), 0.0), "grijs": ((0.32, 0.33, 0.34), 0.0),
+        "brons": ((0.64, 0.5, 0.37), 0.0), "mat": ((0.96, 0.98, 0.97), 0.3)}[GLAS]
+M_GLAS = principled("Glas", glas[0], glas[1], **{"Transmission Weight": 1.0, "IOR": 1.52})
+M_RAND = principled("Glasrand", (0.36, 0.58, 0.5), 0.05, **{"Transmission Weight": 0.85, "IOR": 1.52})
+M_RUIT = principled("Ruit", (0.95, 0.97, 0.97), 0.0, **{"Transmission Weight": 1.0, "IOR": 1.52})
+
+def box(name, c, s, m, bevel=0.003):
+    bpy.ops.mesh.primitive_cube_add(location=c)
+    o = bpy.context.object; o.name = name
+    o.scale = (s[0] / 2, s[1] / 2, s[2] / 2)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    if bevel:
+        bv = o.modifiers.new("bevel", "BEVEL"); bv.width = bevel; bv.segments = 2; bv.limit_method = "ANGLE"
+    o.data.materials.append(m); return o
+
+def cut(target, c, s):
+    h = box("gat", c, s, M_KOZIJN, bevel=0); h.hide_render = True; h.hide_viewport = True
+    md = target.modifiers.new("gat", "BOOLEAN"); md.object = h; md.operation = "DIFFERENCE"; md.solver = "EXACT"
+
+_cache = {}
+def imp(slug, loc, rot=0.0, scale=1.0, keep=None):
+    if slug in _cache:
+        # zelfde model nog een keer: nieuwe objecten die de geometrie delen (instanties)
+        root = bpy.data.objects.new(slug + " root", None); sc.collection.objects.link(root)
+        src = _cache[slug]
+        for o in src.children:
+            n = o.copy(); sc.collection.objects.link(n); n.parent = root
+        root.location = loc; root.rotation_euler.z = rot; root.scale = (scale,) * 3
+        return root
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(A, slug, slug + ".gltf"))
+    new = [o for o in bpy.data.objects if o not in before]
+    if keep:
+        for o in list(new):
+            if o.type == "MESH" and not any(k in o.name for k in keep):
+                bpy.data.objects.remove(o); new.remove(o)
+    root = bpy.data.objects.new(slug + " root", None); sc.collection.objects.link(root)
+    for o in new:
+        if o.parent is None: o.parent = root
+    root.location = loc; root.rotation_euler.z = rot; root.scale = (scale,) * 3
+    if not keep: _cache[slug] = root
+    return root
+
+# ---------- woning met balkon ----------
+# achtergevel op y=0, tuin aan de -y kant; balkon vrijdragend op de eerste verdieping
+HX0, HX1, HD, HH = -4.6, 4.6, 8.0, 6.3
+BX0, BX1, BD = -2.5, 1.7, 1.75            # balkon
+TV = 3.0                                  # bovenkant balkonvloer
+AX0, AX1, AY0 = -3.6, 3.0, -0.2           # voor de patio
+huis = box("Hoofdhuis", (0, HD / 2, HH / 2), (HX1 - HX0, HD, HH), M_BAKSTEEN, 0)
+box("Daktrim huis", (0, HD / 2, HH + 0.06), (HX1 - HX0 + 0.06, HD + 0.06, 0.18), M_TRIM, 0.004)
+M_BETON = principled("Balkonplaat", (0.36, 0.355, 0.34), 0.8)
+box("Balkonplaat", ((BX0 + BX1) / 2, -BD / 2, TV - 0.12), (BX1 - BX0, BD, 0.2), M_BETON, 0.006)
+box("Balkonvloer", ((BX0 + BX1) / 2, -BD / 2 + 0.005, TV - 0.01), (BX1 - BX0 - 0.01, BD - 0.01, 0.02), M_TEGEL, 0.002)
+
+def pui(name, wall, x0, x1, z0, z1, y, delen, diep=True, raam=False, marge=0.8):
+    """Aluminium schuifpui of raam in de gevel op vlak y (gevel kijkt naar -y).
+    Opening alleen door de buitenmuur (dagkanten in baksteen), kozijn 10 cm terug in het gat,
+    daarachter een echte kamer met stucwerk, houten vloer en wat meubels."""
+    W = 0.3                                   # dikte buitenmuur
+    cut(wall, ((x0 + x1) / 2, y + W / 2 - 0.05, (z0 + z1) / 2), (x1 - x0, W + 0.1, z1 - z0))
+    D = 3.6 if diep else 1.2
+    rx0, rx1 = x0 - (marge if diep else 0.2), x1 + (marge if diep else 0.2)
+    rz0 = z0 if not raam else z0 - 0.9
+    rz1 = z1 + 0.3
+    cut(wall, ((rx0 + rx1) / 2, y + W + D / 2, (rz0 + rz1) / 2), (rx1 - rx0, D, rz1 - rz0))
+    cx, ry = (rx0 + rx1) / 2, y + W + D / 2
+    e = 0.004
+    box(name + " vloer", (cx, ry, rz0 + 0.01), (rx1 - rx0 - e, D - e, 0.02), M_EIKVLOER, 0)
+    box(name + " plafond", (cx, ry, rz1 - 0.01), (rx1 - rx0 - e, D - e, 0.02), M_STUC, 0)
+    box(name + " achterwand", (cx, y + W + D - 0.01 - e, (rz0 + rz1) / 2), (rx1 - rx0 - e, 0.02, rz1 - rz0 - e), M_BINNEN, 0)
+    for sx in (-1, 1):
+        box(name + " zijwand", ((rx1 if sx > 0 else rx0) - sx * (0.01 + e), ry, (rz0 + rz1) / 2), (0.02, D - e, rz1 - rz0 - e), M_STUC, 0)
+    box(name + " binnenkant gevel", (cx, y + W + 0.01 + e, (rz0 + rz1) / 2), (rx1 - rx0 - e, 0.02, rz1 - rz0 - e), M_STUC, 0)
+    cut(bpy.data.objects[name + " binnenkant gevel"], ((x0 + x1) / 2, y + W, (z0 + z1) / 2), (x1 - x0, 0.2, z1 - z0))
+    if diep:
+        box(name + " dressoir", (cx + 0.9, y + W + D - 0.3, rz0 + 0.33), (2.0, 0.42, 0.62), M_EIKVLOER, 0.004)
+        box(name + " tafelblad", (cx - 0.6, y + W + 1.7, rz0 + 0.74), (1.8, 0.9, 0.04), M_EIKVLOER, 0.003)
+        for tx in (-1, 1):
+            box(name + " tafelpoot", (cx - 0.6 + tx * 0.8, y + W + 1.7, rz0 + 0.36), (0.06, 0.8, 0.72), M_KOZIJN, 0.003)
+    # kozijn: 10 cm terug in de opening
+    ky = y + 0.10; F = 0.06; KD = 0.07
+    box(name + " kozijn boven", ((x0 + x1) / 2, ky + KD / 2, z1 - F / 2), (x1 - x0, KD, F), M_KOZIJN, 0.002)
+    box(name + " kozijn onder", ((x0 + x1) / 2, ky + KD / 2, z0 + F / 2 * (1 if raam else 0.5)), (x1 - x0, KD, F if raam else F / 2), M_KOZIJN, 0.002)
+    for sx in (x0 + F / 2, x1 - F / 2):
+        box(name + " kozijn stijl", (sx, ky + KD / 2, (z0 + z1) / 2), (F, KD, z1 - z0), M_KOZIJN, 0.002)
+    # schuifdelen in twee sporen, met overlap bij de stijlen
+    ix0, ix1, iz0, iz1 = x0 + F, x1 - F, z0 + (F if raam else F / 2), z1 - F
+    pw = (ix1 - ix0) / delen; ov = 0.025; S = 0.045
+    for i in range(delen):
+        a = ix0 + i * pw - (ov if i > 0 else 0); b = ix0 + (i + 1) * pw + (ov if i < delen - 1 else 0)
+        yy = ky + (0.018 if i % 2 == 0 else 0.048)
+        for xx in (a + S / 2, b - S / 2):
+            box(f"{name} deel {i} stijl", (xx, yy, (iz0 + iz1) / 2), (S, 0.026, iz1 - iz0), M_KOZIJN, 0.002)
+        for zz in (iz0 + S / 2, iz1 - S / 2):
+            box(f"{name} deel {i} regel", ((a + b) / 2, yy, zz), (b - a, 0.026, S), M_KOZIJN, 0.002)
+        box(f"{name} deel {i} glas", ((a + b) / 2, yy, (iz0 + iz1) / 2), (b - a - 2 * S + 0.01, 0.008, iz1 - iz0 - 2 * S + 0.01), M_RUIT, 0)
+    if raam:
+        # aluminium waterslag onder het raam
+        box(name + " waterslag", ((x0 + x1) / 2, y + 0.04, z0 - 0.01), (x1 - x0 + 0.06, 0.13, 0.03), M_TRIM, 0.003)
+    else:
+        box(name + " dorpel", ((x0 + x1) / 2, y + 0.06, z0 - 0.005), (x1 - x0, 0.16, 0.03), M_TRIM, 0.003)
+
+pui("Pui beneden", huis, -2.8, 2.2, 0.02, 2.5, 0.0, 4, marge=0.45)
+pui("Pui balkon", huis, -2.0, 1.2, TV, TV + 2.35, 0.0, 3)
+pui("Raam rechts boven", huis, 2.3, 3.7, TV + 0.75, TV + 2.35, 0.0, 2, diep=False, raam=True)
+pui("Raam beneden rechts", huis, 3.1, 4.1, 0.6, 2.4, 0.0, 1, diep=False, raam=True)
+bpy.ops.object.light_add(type="AREA", location=(-0.4, 1.6, TV + 2.2), rotation=(0, 0, 0))
+l = bpy.context.object.data; l.energy = 30; l.size = 2.5; l.color = (1.0, 0.82, 0.6); bpy.context.object.visible_camera = False; bpy.context.object.visible_glossy = False
+bpy.ops.object.light_add(type="AREA", location=(-0.3, 1.6, 2.4), rotation=(0, 0, 0))
+l = bpy.context.object.data; l.energy = 30; l.size = 3; l.color = (1.0, 0.82, 0.6); bpy.context.object.visible_camera = False; bpy.context.object.visible_glossy = False
+# ---------- tuin ----------
+box("Gazon", (0, -6, -0.03), (40, 40, 0.06), M_GRAS, 0)
+box("Verte", (0, -60, -0.05), (300, 70, 0.06), principled("Verte gras", (0.16, 0.24, 0.09), 0.9), 0)
+box("Patio", ((AX0 + AX1) / 2, -1.8, 0.0), (AX1 - AX0 + 1.6, 3.6, 0.04), M_PATIO, 0)
+for sx in (-1, 1):
+    box(f"Schutting {sx}", (sx * 6.2, -9, 0.9), (0.05, 18, 1.8), M_HOUT, 0)
+box("Schutting achter", (0, -18, 0.9), (12.4, 0.05, 1.8), M_HOUT, 0)
+# buurhuizen
+for sx in (-1, 1):
+    box(f"Buurhuis {sx}", (sx * 11.0, 4, 3.4), (9, 8, 6.8), M_BAKSTEEN, 0)
+    box(f"Buurtrim {sx}", (sx * 11.0, 4, 6.85), (9.06, 8.06, 0.14), M_TRIM, 0)
+imp("shrub_02", (0, -17.2, 0), scale=1.0)
+imp("shrub_02", (-4.4, -12, 0), rot=math.pi / 2, scale=0.9)
+imp("shrub_02", (4.6, -11, 0), rot=-math.pi / 2, scale=0.8)
+imp("island_tree_01", (-4.2, -16.0, 0), rot=0.4, scale=1.1)
+imp("island_tree_01", (4.8, -15.5, 0), rot=2.1, scale=0.9)
+for i, (x, y, r, sc_) in enumerate([(-9, -22, 0.3, 1.3), (0.5, -24, 1.7, 1.5), (9.5, -21, 2.9, 1.2), (-15, -14, 1.1, 1.2), (15, -13, 0.6, 1.3)]):
+    imp("island_tree_01", (x, y, 0), rot=r, scale=sc_)
+for i in range(16):
+    imp("island_tree_01", (-36 + i * 4.8 + random.uniform(-1, 1), -34 - random.uniform(0, 8), 0), rot=random.uniform(0, 6.28), scale=random.uniform(1.2, 1.8))
+# huizen in de verte: rij met zadeldaken
+M_DAK = principled("Dakpannen", (0.12, 0.11, 0.11), 0.7)
+for i in range(15):
+    x = -63 + i * 9.0; h = random.uniform(5.6, 6.4); yy = -62
+    box(f"Verte huis {i}", (x, yy, h / 2), (8.6, 9, h), M_BAKSTEEN, 0)
+    for sy in (-1, 1):
+        pl = box(f"Dakvlak {i}", (x, yy + sy * 2.35, h + 1.35), (8.9, 5.6, 0.15), M_DAK, 0)
+        pl.rotation_euler.x = sy * math.radians(-29)
+for x in (-9, -3, 3, 9):
+    imp("shrub_02", (x, -19.0, 0), rot=random.uniform(-0.3, 0.3), scale=1.1)
+for sx in (-1, 1):
+    box(f"Buurschutting {sx}", (sx * 15.5, -9, 0.9), (0.05, 18, 1.8), M_HOUT, 0)
+    box(f"Buurschutting achter {sx}", (sx * 10.8, -18, 0.9), (9.4, 0.05, 1.8), M_HOUT, 0)
+for i, (x, y) in enumerate([(-4.0, -5.2), (3.8, -5.4)]):
+    imp("potted_plant_01", (x, y, 0.02), rot=i)
+imp("outdoor_table_chair_set_01", (0.6, -2.6, 0.02), rot=math.pi / 2)
+for x in range(-5, 6):
+    imp("grass_medium_01", (x * 1.1, -17.6 + random.uniform(-0.2, 0.2), 0), rot=random.uniform(0, 6.28), scale=0.9)
+
+# ---------- balkon inrichting ----------
+def loungebank(c, L, D):
+    """Lage buitenloungebank: donker frame met lichte kussens."""
+    x, y, z = c
+    def kussen(nm, cc, ss, r=0.04):
+        o = box(nm, cc, ss, M_KUSSEN, 0)
+        bv = o.modifiers.new("rond", "BEVEL"); bv.width = r; bv.segments = 5
+        sub = o.modifiers.new("zacht", "SUBSURF"); sub.levels = 1; sub.render_levels = 2
+        for pl in o.data.polygons: pl.use_smooth = True
+        return o
+    box("Bank frame", (x, y, z + 0.17), (L, D, 0.3), M_TRIM, 0.01)
+    for sx in (-1, 1):
+        box("Bank poot", (x + sx * (L / 2 - 0.05), y, z + 0.02), (0.06, D - 0.05, 0.04), M_TRIM, 0.004)
+    n = 2
+    for i in range(n):
+        cx = x - L / 2 + 0.08 + (L - 0.16) / n * (i + 0.5)
+        kussen(f"Zitkussen {i}", (cx, y - 0.06, z + 0.4), ((L - 0.16) / n - 0.01, D - 0.22, 0.16))
+        kussen(f"Rugkussen {i}", (cx, y + D / 2 - 0.14, z + 0.62), ((L - 0.16) / n - 0.03, 0.18, 0.5), 0.07)
+    box("Bank rug", (x, y + D / 2 - 0.03, z + 0.45), (L, 0.06, 0.6), M_TRIM, 0.008)
+    for sx in (-1, 1):
+        box("Bank arm", (x + sx * (L / 2 - 0.03), y, z + 0.4), (0.06, D, 0.5), M_TRIM, 0.008)
+
+loungebank((-1.25, -0.5, TV), 1.7, 0.78)
+imp("coffee_table_round_01", (-1.15, -1.22, TV), scale=0.6)
+imp("ceramic_vase_02", (-1.05, -1.2, TV + 0.29), scale=0.85)
+imp("planter_box_02", (1.25, -0.42, TV), rot=0, scale=0.8)
+imp("shrub_04", (1.25, -0.42, TV + 0.3), scale=1.3)
+imp("potted_plant_01", (-2.15, -1.35, TV), rot=1.0, scale=0.7)
+imp("wooden_lantern_01", (0.55, -1.35, TV), rot=0.3)
+box("Plaid", (-0.75, -0.6, TV + 0.47), (0.45, 0.55, 0.03), M_PLAID, 0.01)
+
+# ---------- glasbalustrade: vloerprofiel op de balkonrand ----------
+T = 0.01752; GH = 1.0
+PROF_H, PROF_D = 0.11, 0.07
+INSET = 0.12
+def strook(name, a, b):
+    a, b = Vector(a), Vector(b); d = b - a; L = d.length; ang = math.atan2(d.y, d.x)
+    p = box(name + " profiel", ((a + b) / 2).to_tuple(), (L + PROF_D * (0.0 if "zij" in name else 1.0), PROF_D, PROF_H), M_PROF, 0.004)
+    p.location.z = TV + PROF_H / 2; p.rotation_euler.z = ang
+    panels = max(1, round(L / 1.1)); seg = L / panels
+    for i in range(panels):
+        c = a + d.normalized() * (seg * (i + 0.5))
+        g = box(f"{name} glas {i}", (c.x, c.y, TV + 0.04 + (GH - 0.04) / 2), (seg - 0.006, T, GH - 0.04), M_GLAS, 0.0015)
+        g.rotation_euler.z = ang
+        g.data.materials.append(M_RAND)
+        for poly in g.data.polygons:
+            if abs(poly.normal.y) < 0.5: poly.material_index = 1
+INSET = 0.06
+X0, X1, Y0 = BX0 + INSET, BX1 - INSET, -BD + INSET
+strook("Rand voor", (X0, Y0, 0), (X1, Y0, 0))
+strook("Rand zij links", (X0, Y0 + PROF_D / 2, 0), (X0, -0.05, 0))
+strook("Rand zij rechts", (X1, Y0 + PROF_D / 2, 0), (X1, -0.05, 0))
+
+# ---------- licht ----------
+world = bpy.data.worlds.new("Lucht"); sc.world = world; world.use_nodes = True
+env = world.node_tree.nodes.new("ShaderNodeTexEnvironment")
+env.image = bpy.data.images.load(os.path.join(TEX, [f for f in os.listdir(TEX) if f.startswith("qwantani_late_afternoon")][0]))
+mp = world.node_tree.nodes.new("ShaderNodeMapping"); tc = world.node_tree.nodes.new("ShaderNodeTexCoord")
+mp.inputs["Rotation"].default_value = (0, 0, math.radians(84.5))
+world.node_tree.links.new(tc.outputs["Generated"], mp.inputs[0]); world.node_tree.links.new(mp.outputs[0], env.inputs[0])
+world.node_tree.links.new(env.outputs[0], world.node_tree.nodes["Background"].inputs[0])
+world.node_tree.nodes["Background"].inputs[1].default_value = 1.0
+
+
+# ---------- camera's ----------
+SHOTS = {
+    # op het balkon, schuin naar de hoek, uitzicht over de tuin
+    "P1": (1, [((-2.15, -0.3, TV + 1.5), (1.3, -4.6, TV + 0.15), 20)]),
+    "P1S": (1, [((-2.15, -0.3, TV + 1.5), (1.3, -4.6, TV + 0.1), 18)]),
+    # vanuit de tuin naar de gevel met balkon
+    "P2": (1, [((-3.4, -10.2, 1.6), (-0.3, -0.9, TV + 0.35), 32)]),
+    "P2S": (1, [((-3.4, -10.2, 1.6), (-0.3, -0.9, TV + 0.2), 28)]),
+    # vanuit de pui naar buiten
+    "P3": (1, [((1.3, -0.25, TV + 1.55), (-2.2, -3.6, TV + 0.3), 22)]),
+}
+nfr, keys = SHOTS[SHOT]
+tgt = bpy.data.objects.new("Doel", None); sc.collection.objects.link(tgt)
+cd = bpy.data.cameras.new("Cam"); cd.sensor_width = 36
+cam = bpy.data.objects.new("Cam", cd); sc.collection.objects.link(cam); sc.camera = cam
+tr = cam.constraints.new("TRACK_TO"); tr.target = tgt; tr.track_axis = "TRACK_NEGATIVE_Z"; tr.up_axis = "UP_Y"
+cd.shift_y = -0.12 if SHOT.startswith("P1") or SHOT == "P3" else 0.0
+cd.dof.use_dof = False
+cl, tl, lens = keys[0]
+cam.location = cl; tgt.location = tl; cd.lens = lens
+if True:
+    tgt.location.z = cl[2]; cd.shift_y = (tl[2] - cl[2]) / (Vector(tl) - Vector(cl)).length * lens / 36 * 1.0
+
+# ---------- render ----------
+sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"
+sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = True
+try: sc.cycles.denoiser = "OPENIMAGEDENOISE"
+except Exception: pass
+sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.02
+sc.cycles.max_bounces = 10; sc.cycles.transmission_bounces = 10; sc.cycles.glossy_bounces = 4
+sc.cycles.diffuse_bounces = 3; sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
+sc.cycles.blur_glossy = 1.0; sc.cycles.sample_clamp_indirect = 8
+sc.render.resolution_x, sc.render.resolution_y = RES; sc.render.resolution_percentage = 100
+sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = 0.45
+sc.render.image_settings.file_format = "JPEG"; sc.render.image_settings.quality = 92
+sc.frame_start, sc.frame_end = 1, nfr
+a_, b_ = (1, nfr)
+if FR:
+    a_, b_ = [int(x) for x in FR.split("-")]
+os.makedirs(OUT, exist_ok=True)
+tag = ("" if GLAS == "helder" else "-" + GLAS) + ("" if PROFIEL_KLEUR == "zwart" else "-wit")
+if "--render" in argv or "--frames" in argv:
+    for f_ in range(a_, min(b_, nfr) + 1):
+        sc.frame_set(f_)
+        sc.render.filepath = os.path.join(OUT, f"{SHOT}{tag}_{f_:03d}.jpg")
+        bpy.ops.render.render(write_still=True)
+        print("frame", SHOT, f_, flush=True)
+os._exit(0)
