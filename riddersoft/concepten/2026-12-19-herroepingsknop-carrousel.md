@@ -30,3 +30,9 @@ Heeft uw webshop de knop al?
 
 Het hele artikel leest u hier: https://plugin.riddersoft.nl/blog/herroepingsknop-verplicht-webshop
 De gratis plugin Webshopwet: https://plugin.riddersoft.nl/webshopwet
+
+## Stand 19 december 2026
+
+- LinkedIn (Riddersoft-pagina): geplaatst als documentpost.
+- Instagram (ridder.soft): geplaatst als carrousel van 10 dia's (media-id 18140370454862066), zelfde tekst met de link naar Webshopwet in het bijschrift. Dia's: output/riddersoft-herroepingsknop-carrousel-01.jpg t/m -10.jpg
+- Eerste reactie op LinkedIn: nog niet geplaatst. Het Make-scenario "LinkedIn API-call (Claude)" kreeg 403 (geen recht op reacties, partnerApiSocialActions.CREATE). Laurens plaatst hem zelf tot de koppeling dat recht heeft.
