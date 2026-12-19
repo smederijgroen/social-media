@@ -2,7 +2,7 @@
 
 - Datum: za 19 december 2026
 - Kanaal: LinkedIn (Riddersoft-pagina), documentpost van 10 dia's, 1080x1350
-- Status: concept, wacht op akkoord van Laurens
+- Status: geplaatst op za 19 december 2026 na akkoord van Laurens (urn:li:ugcPost:7539969177407741952)
 - Bron: https://plugin.riddersoft.nl/blog/herroepingsknop-verplicht-webshop
 - Carrousel: output/riddersoft-herroepingsknop-carrousel.pdf
   https://raw.githubusercontent.com/smederijgroen/social-media/main/output/riddersoft-herroepingsknop-carrousel.pdf
