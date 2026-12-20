@@ -1,8 +1,8 @@
 # Riddersoft LinkedIn: een website is net een huis (carrousel)
 
-- Datum: wo 23 december 2026, 08:15 (voorstel)
+- Datum: wo 23 december 2026, 08:15
 - Kanaal: LinkedIn (Riddersoft-pagina), documentpost van 11 dia's, 1080x1350
-- Status: concept, wacht op akkoord van Laurens
+- Status: akkoord van Laurens op 21 december; ingepland voor wo 23 december 08:15 als herinnering in de Claude-sessie
 - Carrousel: output/riddersoft-website-als-huis-carrousel.pdf
   https://raw.githubusercontent.com/smederijgroen/social-media/main/output/riddersoft-website-als-huis-carrousel.pdf
 - Bouwen: python3 riddersoft/website-als-huis/build.py <map met node_modules/@fontsource> <riddersoft-repo> <uit.html>, daarna met Chrome naar pdf
