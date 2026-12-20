@@ -10,7 +10,7 @@ async def main():
             for t in [float(x) for x in sys.argv[4:]]:
                 await pg.evaluate(f"window.render({t})"); await pg.screenshot(path=f"{out}/still-{t:05.2f}.jpg", type="jpeg", quality=85)
         else:
-            n = int(24.5*30)
+            n = int(21.0*30)
             for i in range(n):
                 await pg.evaluate(f"window.render({i/30})"); await pg.screenshot(path=f"{out}/f{i:04d}.jpg", type="jpeg", quality=93)
         await b.close()

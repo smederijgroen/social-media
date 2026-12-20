@@ -3,12 +3,12 @@ Gebruik: python3 capture.py <frames-map> [stills]"""
 import asyncio, sys, math
 from playwright.async_api import async_playwright
 OUT = sys.argv[1]; STILLS = len(sys.argv) > 2
-FPS = 30; DUR = 28.5
+FPS = 30; DUR = 27.0
 FONTS = open("fonts.css").read()
-CAPS = [(0.0,"Dit is riddersoft.nl"),(2.5,"Een website is net een huis"),(4.56,"Wij bouwen ook wat onder de grond zit"),
-        (6.76,"Ontwerpen, tekenen in 3D en bouwen"),(9.68,"Onder één dak"),(10.88,"Gebouwd voor bedrijven in"),
-        (12.08,"metaal, glas, bouw en standbouw"),(15.0,"U ziet vooraf wat het kost"),(16.72,"Een website vanaf € 995"),
-        (19.76,"Met eigen software voor"),(20.88,"beveiliging en vindbaarheid"),(22.88,"Begin met de gratis aanvraag-scan"),(24.96,"Binnen 48 uur antwoord"),(27.6,"riddersoft.nl")]
+CAPS = [(0.0,"Dit is riddersoft.nl"),(2.4,"Een website is net een huis"),(4.48,"Wij bouwen ook wat onder de grond zit"),
+        (6.64,"Ontwerpen, tekenen in 3D en bouwen"),(9.68,"Onder één dak"),(10.8,"Wij maken websites voor elk bedrijf"),
+        (13.28,"U ziet vooraf wat het kost"),(15.04,"Een website vanaf € 995"),(18.08,"Met eigen software voor"),
+        (19.28,"beveiliging en vindbaarheid"),(21.2,"Begin met de gratis aanvraag-scan"),(23.4,"Binnen 48 uur antwoord"),(26.0,"riddersoft.nl")]
 INJ = """
 (() => { if (document.getElementById('rs-cap')) return;
  const s=document.createElement('style'); s.textContent=`html{scroll-behavior:auto!important}
@@ -36,8 +36,8 @@ async def main():
               return el? Math.round(el.getBoundingClientRect().top+window.scrollY-96):-1}""", txt)
         y_dak = await top_of("onder één dak"); y_bed = await top_of("Gebouwd voor"); y_maakt = await top_of("Wat RidderSoft maakt"); y_mod = await top_of("Eigen modules")
         print("posities", y_dak, y_bed, y_maakt, y_mod, "hoogte", H)
-        KF = [(0,0),(2.4,0),(6.5,430),(7.4,y_dak),(8.4,y_dak+60),(10.7,y_dak+820),(11.6,y_bed),(14.9,y_bed+70),(15.8,y_maakt),(16.6,y_maakt+40),(19.6,y_maakt+150),
-              (20.6,y_mod),(21.2,y_mod+30),(22.8,y_mod+330),(23.55,0),(99,0)]
+        KF = [(0,0),(2.3,0),(6.4,430),(7.3,y_dak),(8.3,y_dak+60),(10.6,y_dak+820),(11.5,y_bed),(13.2,y_bed+70),(14.1,y_maakt),(14.9,y_maakt+40),(17.9,y_maakt+150),
+              (18.9,y_mod),(19.5,y_mod+30),(21.1,y_mod+330),(21.85,0),(99,0)]
         def ypos(t):
             for (t0,y0),(t1,y1) in zip(KF,KF[1:]):
                 if t0<=t<t1: return y0+(y1-y0)*ease((t-t0)/(t1-t0))
@@ -49,17 +49,17 @@ async def main():
         frames = range(int(DUR*FPS)) if not STILLS else [int(t*FPS) for t in (1.0,4.0,6.4,8.4,10.6,13.0,14.8,17.5,19.5,21.5,22.7,23.8,25.0,26.5,28.2)]
         for i in frames:
             t = i/FPS
-            if t >= 24.0 and not navigated:
+            if t >= 22.3 and not navigated:
                 await pg.evaluate("window.scrollTo(0,0)")
                 await pg.get_by_role("link", name="Gratis aanvraag-scan").first.click(); await pg.wait_for_timeout(1800)
                 await pg.add_style_tag(content=FONTS); await pg.evaluate(INJ); await pg.evaluate("window.scrollTo(0,0)"); await pg.wait_for_timeout(600); navigated = True
             if not navigated:
                 await pg.evaluate(f"window.scrollTo(0,{ypos(t):.1f})")
             else:
-                await pg.evaluate(f"window.scrollTo(0,{max(0,(t-25.2))*70:.1f})")
+                await pg.evaluate(f"window.scrollTo(0,{max(0,(t-23.5))*70:.1f})")
             cap = [c for (ct,c) in CAPS if ct<=t][-1]
             tap = 0
-            if 23.6 <= t < 24.0: tap = math.sin((t-23.6)/0.4*math.pi)
+            if 21.9 <= t < 22.3: tap = math.sin((t-21.9)/0.4*math.pi)
             await pg.evaluate("""([cap,tap,x,y])=>{const c=document.getElementById('rs-cap'); if(c&&c.textContent!==cap)c.textContent=cap;
                const r=document.getElementById('rs-tap'); if(r){r.style.left=x+'px';r.style.top=y+'px';r.style.opacity=tap;r.style.transform='scale('+(0.7+0.5*tap)+')'}}""", [cap,tap,tapx,tapy])
             if STILLS: await pg.wait_for_timeout(500)

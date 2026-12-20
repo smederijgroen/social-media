@@ -1,4 +1,4 @@
-"""RidderSoft promofilm met stem: 'Een nieuwe website nodig?' 1080x1350, 30 fps.
+"""RidderSoft promofilm met stem: 'Een nieuwe website nodig?' 1080x1350, 30 fps. Versie zonder branches (21 s).
 Gebruik: python3 build_film.py <map met node_modules/@fontsource> <riddersoft-repo> <uit.html>"""
 import sys, base64
 NM, SITE, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -42,7 +42,7 @@ h2{font-family:'Bricolage';font-weight:600;letter-spacing:-.02em;font-size:88px;
 .nr{display:block;font-family:'Schibsted';font-size:30px;font-weight:500;color:#A7492A;letter-spacing:0;margin-bottom:10px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
 .tegel{opacity:0}
-.tegel img{width:100%;height:250px;object-fit:cover;border-radius:16px;display:block}
+.tegel img{width:100%;height:330px;object-fit:cover;border-radius:16px;display:block}
 .tegel b{display:block;font-family:'Bricolage';font-weight:600;font-size:48px;letter-spacing:-.02em;margin-top:14px}
 .villa{position:absolute;left:-84px;right:-84px;top:230px;height:672px;opacity:0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent 100%)}
 .villa img{width:100%;height:100%;object-fit:cover}
@@ -72,7 +72,7 @@ HTML = f"""<!doctype html><html lang="nl"><meta charset="utf-8"><style>{FACE}{CS
   <h1>{words("Een nieuwe website nodig?", [0.0, 0.2, 0.4, 0.92])}<span class="cur" id="c1"></span></h1>
 </div>
 <div class="sc" id="s2">
-  <h2>{words("Bij RidderSoft krijgt u", [1.6, 1.84, 2.36, 2.64])}<br>{words("geen standaard sjabloon.", [2.8, 3.04, 3.44], "staal")}</h2>
+  <h2>{words("Bij RidderSoft krijgt u", [1.6, 1.84, 2.44, 2.72])}<br>{words("geen standaard sjabloon.", [2.88, 3.12, 3.56], "staal")}</h2>
 </div>
 <div class="sc" id="s12" style="opacity:1">
   <div class="browser" id="br"><div class="dots"><i></i><i></i><i></i></div>
@@ -90,24 +90,23 @@ HTML = f"""<!doctype html><html lang="nl"><meta charset="utf-8"><style>{FACE}{CS
 </div>
 
 <div class="sc" id="s3">
-  <div class="rij3" data-t="4.3"><img src="{IMG}/configurators/dvs-deur.jpg"><b><span class="nr">1</span>Ontwerpen</b></div>
-  <div class="rij3" data-t="5.2"><img src="{IMG}/3d/laspaumellemal-render.webp"><b><span class="nr">2</span>Tekenen<br>in 3D</b></div>
-  <div class="rij3" data-t="6.35"><img src="{IMG}/configurators/sp-hekwerk.jpg"><b><span class="nr">3</span>Bouwen.<br><span class="staal w" data-t="6.96">Alles zelf.</span></b></div>
+  <div class="rij3" data-t="4.4"><img src="{IMG}/configurators/dvs-deur.jpg"><b><span class="nr">1</span>Ontwerpen</b></div>
+  <div class="rij3" data-t="5.35"><img src="{IMG}/3d/laspaumellemal-render.webp"><b><span class="nr">2</span>Tekenen<br>in 3D</b></div>
+  <div class="rij3" data-t="6.55"><img src="{IMG}/configurators/sp-hekwerk.jpg"><b><span class="nr">3</span>Bouwen.<br><span class="staal w" data-t="7.2">Alles zelf.</span></b></div>
 </div>
 
 <div class="sc" id="s4">
-  <h2>{words("Voor elk bedrijf.", [7.92, 8.12, 8.32])}</h2>
-  <p class="sub w" data-t="9.08" style="display:block">Met extra ervaring in:</p>
+  <h2>{words("Voor elk bedrijf.", [8.08, 8.28, 8.48])}</h2>
   <div class="grid">
-    <div class="tegel" data-t="10.1"><img src="{IMG}/configurators/sp-poort.jpg"><b>Metaal</b></div>
-    <div class="tegel" data-t="11.0"><img src="{IMG}/3d/kantoor-glaswanden-dordrecht.webp"><b>Glas</b></div>
-    <div class="tegel" data-t="11.5"><img src="{IMG}/configurators/rb-aanbouw.jpg"><b>Bouw</b></div>
-    <div class="tegel" data-t="12.0"><img src="{IMG}/3d/beursstand-expolinc-render.webp"><b>Standbouw</b></div>
+    <div class="tegel" data-t="8.15"><img src="{IMG}/configurators/sp-poort.jpg"></div>
+    <div class="tegel" data-t="8.35"><img src="{IMG}/3d/kantoor-glaswanden-dordrecht.webp"></div>
+    <div class="tegel" data-t="8.55"><img src="{IMG}/configurators/rb-aanbouw.jpg"></div>
+    <div class="tegel" data-t="8.75"><img src="{IMG}/3d/beursstand-expolinc-render.webp"></div>
   </div>
 </div>
 
 <div class="sc" id="s5">
-  <h2>{words("Uw aanvragen direct", [13.0, 13.24, 14.2])}<br>{words("in uw eigen systeem.", [14.44, 14.56, 14.76, 15.09], "staal")}</h2>
+  <h2>{words("Uw aanvragen direct", [9.4, 9.6, 10.48])}<br>{words("in uw eigen systeem.", [10.92, 11.04, 11.2, 11.48], "staal")}</h2>
   <div class="villa" id="villa"><img src="{IMG}/huis/villa-website-als-huis.jpg"></div>
   <div class="stroom">
     <div class="krt" id="k1" style="left:0">Nieuwe aanvraag</div>
@@ -117,23 +116,23 @@ HTML = f"""<!doctype html><html lang="nl"><meta charset="utf-8"><style>{FACE}{CS
 </div>
 
 <div class="sc" id="s6">
-  <h2>{words("Een website vanaf", [16.2, 16.56, 16.84])}</h2>
+  <h2>{words("Een website vanaf", [12.68, 12.8, 13.32])}</h2>
   <div class="prijs" id="prijs"><small>€</small>995<i class="ond" id="ond"></i></div>
 </div>
 
 <div class="sc" id="s7">
   {logo("logo groot")}
-  <h2 style="margin-top:40px">{words("Begin met de gratis", [19.36, 19.56, 19.68, 19.96])}<br>{words("aanvraag-scan.", [20.24])}</h2>
+  <h2 style="margin-top:40px">{words("Begin met de gratis", [15.84, 16.04, 16.16, 16.32])}<br>{words("aanvraag-scan.", [16.72])}</h2>
   <div class="url" id="url">riddersoft.nl<span class="cur" id="c7"></span></div>
 </div>
 
 <div class="lijn"><i id="voort"></i></div>
 <script>
-const DUR=24.5;
+const DUR=21.0;
 const cl=(x)=>Math.min(1,Math.max(0,x));
 const e=(t,t0,d=0.5)=>{{const x=cl((t-t0)/d);return 1-Math.pow(1-x,3)}};
 const $=(id)=>document.getElementById(id);
-const SC=[["s1",0,1.6],["s2",1.6,4.27],["s3",4.27,7.9],["s4",7.9,13.0],["s5",13.0,16.2],["s6",16.2,19.3],["s7",19.3,99]];
+const SC=[["s1",0,1.6],["s2",1.6,4.37],["s3",4.37,8.05],["s4",8.05,9.4],["s5",9.4,12.68],["s6",12.68,15.8],["s7",15.8,99]];
 const BG={{s1:"#FFFFFF",s2:"#FFFFFF",s3:"#F1F4F7",s4:"#FFFFFF",s5:"#FFFFFF",s6:"#F7F3EC",s7:"#FFFFFF"}};
 function inn(el,t,y=28,d=0.45){{const t0=parseFloat(el.dataset.t);const p=e(t,t0,d);el.style.opacity=p;el.style.transform=`translateY(${{(1-p)*y}}px)`}}
 window.render=function(t){{
@@ -144,7 +143,7 @@ window.render=function(t){{
   document.querySelectorAll(".rij3").forEach(el=>inn(el,t,40,0.55));
   document.querySelectorAll(".tegel").forEach(el=>inn(el,t,34,0.5));
   const blink=(Math.floor(t*2)%2===0)?1:0;
-  $("c1").style.opacity=t>1.0?blink:0; $("c7").style.opacity=t>21.9?blink:0;
+  $("c1").style.opacity=t>1.0?blink:0; $("c7").style.opacity=t>18.4?blink:0;
   // sjabloon
   const br=$("br");const pin=e(t,0.55,0.6);const weg=e(t,3.5,0.6);
   br.style.opacity=pin*(1-weg)*(1-0.45*e(t,2.8,0.5));
@@ -152,18 +151,18 @@ window.render=function(t){{
   $("tag").style.opacity=e(t,2.2,0.3);
   $("strike").style.width=(e(t,2.85,0.5)*940)+"px";
   // villa en stroom
-  const v=$("villa");const vp=e(t,13.05,0.7);v.style.opacity=vp;v.style.transform=`scale(${{1.06-0.06*e(t,13.05,3.2)}})`;
-  const k1=e(t,13.3,0.4),k2=e(t,15.0,0.4);
+  const v=$("villa");const vp=e(t,9.45,0.7);v.style.opacity=vp;v.style.transform=`scale(${{1.06-0.06*e(t,9.45,3.2)}})`;
+  const k1=e(t,9.7,0.4),k2=e(t,11.3,0.4);
   $("k1").style.opacity=k1;$("k1").style.transform=`translateY(${{(1-k1)*24}}px)`;
   $("k2").style.opacity=k2;$("k2").style.transform=`scale(${{0.92+0.08*k2}})`;
-  $("pijl").style.width=(e(t,14.1,0.9)*224)+"px";$("pijl").style.opacity=t>14.05?1:0;
+  $("pijl").style.width=(e(t,10.5,0.9)*224)+"px";$("pijl").style.opacity=t>10.45?1:0;
   // prijs
-  const pp=e(t,17.1,0.5);$("prijs").style.opacity=pp;$("prijs").style.transform=`translateY(${{(1-pp)*40}}px)`;
-  $("ond").style.width=(e(t,17.7,0.7)*100)+"%";
+  const pp=e(t,13.6,0.5);$("prijs").style.opacity=pp;$("prijs").style.transform=`translateY(${{(1-pp)*40}}px)`;
+  $("ond").style.width=(e(t,14.2,0.7)*100)+"%";
   // slot
-  const up=e(t,21.25,0.45);$("url").style.opacity=up;$("url").style.transform=`translateY(${{(1-up)*24}}px)`;
-  document.querySelectorAll(".groot .lc").forEach(c=>c.style.opacity=(t>19.4&&t<21.9)?blink:1);
-  $("voort").style.width=(cl(t/22.7)*100)+"%";
+  const up=e(t,17.8,0.45);$("url").style.opacity=up;$("url").style.transform=`translateY(${{(1-up)*24}}px)`;
+  document.querySelectorAll(".groot .lc").forEach(c=>c.style.opacity=(t>15.9&&t<18.4)?blink:1);
+  $("voort").style.width=(cl(t/19.3)*100)+"%";
 }};
 window.render(0);
 </script></body></html>"""
