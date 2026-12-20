@@ -25,3 +25,9 @@ Gefilmd op telefoonformaat vanaf een lokale build van de site-code (main van 20 
 Laurens: geen branches noemen, "we maken voor iedereen websites". Film 1 en de website-reel zijn opnieuw ingesproken en gemonteerd zonder metaal, glas, bouw en standbouw.
 Let op: de hero op riddersoft.nl noemt de branches nog wel en is in de eerste seconden van de website-reel te lezen.
 Laurens om 22:42: plaatsen mag, niet op zondag, vanaf maandag 21 december. Bijschriften en dagen nog met hem afstemmen.
+
+## Planning, akkoord Laurens 20 december 22:50 ("Ja voor alles")
+- Ma 21 december 17:30: website-reel op Instagram (ridder.soft). Ingepland als herinnering in de Claude-sessie.
+- Di 22 december 17:30: plugin-reel op Instagram (ridder.soft). Ingepland als herinnering in de Claude-sessie.
+- De film "Een nieuwe website nodig?" gaat niet naar LinkedIn. LinkedIn krijgt woensdag 23 december de carrousel "een website is net een huis" (zie 2026-12-23-website-als-huis-carrousel.md).
+- De hero op riddersoft.nl noemt geen branches meer (commit be8fbf5 in smederijgroen/riddersoft); de website-reel is daarna opnieuw gefilmd.
