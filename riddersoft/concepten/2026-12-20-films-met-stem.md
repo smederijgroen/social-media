@@ -1,7 +1,7 @@
 # Riddersoft: films met gesproken stem (concept)
 
 - Datum: zo 20 december 2026
-- Status: beeld en muziek klaar, stem nog niet gemonteerd; wacht op akkoord van Laurens
+- Status: stem gemonteerd op 20 december 2026 (output/riddersoft-film-nieuwe-website.mp4, riddersoft-reel-plugins.mp4, riddersoft-reel-website.mp4); nog niet geplaatst, wacht op akkoord van Laurens
 - Stem: ElevenLabs, stem "Ido" (voice_id dLPO5AsXc3FZDbTh1IKa), model eleven_v4; stem goedgekeurd door Laurens
 - Muziek: music/track.mp3, zacht eronder
 - De stembestanden staan in ElevenLabs (geschiedenis). Ze konden vanuit de werkomgeving niet worden opgehaald (host elevenlabsusercontent.com geblokkeerd).
