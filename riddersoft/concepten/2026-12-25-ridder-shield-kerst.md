@@ -2,7 +2,7 @@
 
 - Datum: vr 25 december 2026 (eerste kerstdag), 10:00
 - Kanaal: LinkedIn (Riddersoft-pagina), zelf plaatsen
-- Status: concept, wacht op akkoord van Laurens (concept in Smederij-CMS: 04407f10-6981-4dbb-b1da-203b28d1c13f)
+- Status: akkoord van Laurens op 22 december, goedgekeurd in Smederij-CMS (zelf plaatsen op LinkedIn; id 04407f10-6981-4dbb-b1da-203b28d1c13f)
 - Geen campagnepost voor deze dag (campagne.md: rust 23 dec t/m 4 jan); nieuwe post in dezelfde stem.
 - Feit uit de goedgekeurde plugin-film (2026-12-20-films-met-stem.md) en het plugin-concept van 21 december: "RidderShield controleert uw site elke nacht, en slaat alarm bij een datalek." Gratis op plugin.riddersoft.nl.
 - Beeld: output/riddersoft-ridder-shield-kerst.jpg (1080x1350), still uit output/riddersoft-plugins-op-maat.mp4 (seconde 17) met het nummer "02" weggehaald.
