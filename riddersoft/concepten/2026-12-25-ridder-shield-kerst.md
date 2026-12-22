@@ -25,3 +25,18 @@ Wanneer heeft iemand voor het laatst naar de beveiliging van uw site gekeken?
 ## Eerste reactie
 
 RidderShield downloadt u gratis op plugin.riddersoft.nl. Een plugin op maat bespreken? riddersoft.nl/contact
+
+## Verschoven (22 december)
+Laurens is gesloten van 24 december t/m 4 januari en wil de post verplaatsen. Nieuwe versie zonder kerst, wo 6 januari 2027 08:15, concept in Smederij-CMS f9ad82a3-e6ab-4b7c-a1ae-25927e8b840c (wacht op akkoord voor de nieuwe tekst):
+
+Uw website staat dag en nacht aan. Kijkt er ook iemand naar?
+
+Na een paar vrije dagen ligt er van alles te wachten. Uw WordPress-site hoort daar liever niet bij.
+
+Daarom maakten we RidderShield. Die controleert uw site elke nacht en slaat alarm bij een datalek. Ook als u zelf vrij bent.
+
+RidderShield is een van onze gratis WordPress-plugins.
+
+Wanneer heeft iemand voor het laatst naar de beveiliging van uw site gekeken?
+
+De oude kerstversie (04407f10) staat nog goedgekeurd op 25 december en kan in het CMS niet meer worden aangepast; niet plaatsen.
