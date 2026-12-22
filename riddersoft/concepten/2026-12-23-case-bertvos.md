@@ -1,6 +1,6 @@
 # Riddersoft: case Bert Vos Auto's, van oude naar nieuwe website
 
-- Status: concept, wacht op akkoord van Laurens (tekst, dag en kanaal)
+- Status: akkoord van Laurens op 22 december. Ingepland als herinnering in de Claude-sessie: reel op Instagram wo 23 december 17:30, carrousel op LinkedIn do 24 december 08:15
 - Bron: https://riddersoft.nl/cases/bertvosautos (alle feiten komen uit de case)
 - Beeld nieuwe site: gefilmd vanaf een lokale build van de repo smederijgroen/bertvos-website (momentopname voorraad 20 december), op telefoonformaat
 - Stem: ElevenLabs "Ido", eleven_v4; tussen de zinnen zijn rustpauzes gemonteerd
