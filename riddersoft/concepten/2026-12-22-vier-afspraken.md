@@ -2,7 +2,7 @@
 
 - Datum: di 22 december 2026, 08:15
 - Kanaal: LinkedIn (Riddersoft-pagina), zelf plaatsen
-- Status: concept, wacht op akkoord van Laurens (concept in Smederij-CMS: fbc4b1fd-b100-49b8-be33-f0e38c652c1d)
+- Status: akkoord van Laurens op 22 december, goedgekeurd in Smederij-CMS (zelf plaatsen op LinkedIn; id fbc4b1fd-b100-49b8-be33-f0e38c652c1d)
 - Bron tekst: riddersoft/lancering/campagne.md, post 3
 - Beeld: output/riddersoft-vier-afspraken.jpg (1080x1350), gemaakt met riddersoft/beloftes/build.py
   https://raw.githubusercontent.com/smederijgroen/social-media/main/output/riddersoft-vier-afspraken.jpg
