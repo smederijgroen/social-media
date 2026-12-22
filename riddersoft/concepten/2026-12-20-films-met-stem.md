@@ -28,9 +28,10 @@ Laurens om 22:42: plaatsen mag, niet op zondag, vanaf maandag 21 december. Bijsc
 
 ## Planning, akkoord Laurens 20 december 22:50 ("Ja voor alles")
 - Ma 21 december 17:30: website-reel op Instagram (ridder.soft). Ingepland als herinnering in de Claude-sessie.
-- Di 22 december 17:30: plugin-reel op Instagram (ridder.soft). Ingepland als herinnering in de Claude-sessie.
+- Di 22 december 17:30: plugin-reel op Instagram (ridder.soft). Geplaatst.
 - De film "Een nieuwe website nodig?" gaat niet naar LinkedIn. LinkedIn krijgt woensdag 23 december de carrousel "een website is net een huis" (zie 2026-12-23-website-als-huis-carrousel.md).
 - De hero op riddersoft.nl noemt geen branches meer (commit be8fbf5 in smederijgroen/riddersoft); de website-reel is daarna opnieuw gefilmd.
 
 ## Geplaatst
 - Ma 21 december 2026, 17:30: website-reel staat op Instagram (ridder.soft), media-id 18134541913853710.
+- 22 december 2026, 17:30: plugin-reel geplaatst op Instagram ridder.soft (media-id 18107571545635084), met omslag en het goedgekeurde bijschrift.
