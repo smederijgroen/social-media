@@ -1,7 +1,7 @@
 # RidderSoft: actie "Uw WordPress-site als nieuw"
 
 - Status Instagram: akkoord van Laurens op 22 december, geplaatst op 22 december 2026 om 23:10 (carrousel, 7 slides)
-- Status LinkedIn: akkoord van Laurens op 22 december, ingepland voor wo 6 januari 2027 08:15 als geplande taak in de Claude-sessie
+- Status LinkedIn: geplaatst op 23 december 2026 rond 00:20 op verzoek van Laurens (urn:li:ugcPost:7541281358573244416)
 - Bouwen: npx tsx scripts/actie-beelden.ts <map> in smederijgroen/riddersoft
 - Bron: https://riddersoft.nl/wordpress-vernieuwen (prijs en voorwaarden in src/lib/cms/actie.ts)
 - Beelden: output/riddersoft-wordpress-actie-instagram-1.jpg t/m 7.jpg en output/riddersoft-wordpress-actie-linkedin.pdf
@@ -20,7 +20,7 @@ Alles op een rij: riddersoft.nl/wordpress-vernieuwen
 
 #wordpress #website #webdesign #ondernemen #mkb #riddersoft
 
-## LinkedIn (Riddersoft-pagina), ingepland voor wo 6 januari 2027 08:15
+## LinkedIn (Riddersoft-pagina), geplaatst 23 december 2026
 
 Veel bedrijven stellen een nieuwe website uit, omdat ze denken dat alles opnieuw moet.
 
