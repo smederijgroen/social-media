@@ -27,4 +27,6 @@ Bij welk project had u achteraf graag eerst een 3D-beeld gehad?
 
 ## Eerste reactie
 
-Voorbeelden en prijzen: riddersoft.nl. Meer achtergrond: riddersoft.nl/kennisbank/eerst-zien-dan-bouwen-3d-tekenwerk
+Voorbeelden en prijzen van ons 3D-tekenwerk: riddersoft.nl/3d-tekenwerk
+
+(De kennisbank-link uit campagne.md, /kennisbank/eerst-zien-dan-bouwen-3d-tekenwerk, gaf op 23 december een 404; daarom de dienstpagina.)
