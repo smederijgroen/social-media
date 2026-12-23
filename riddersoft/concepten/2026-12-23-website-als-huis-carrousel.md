@@ -2,7 +2,7 @@
 
 - Datum: wo 23 december 2026, 08:15
 - Kanaal: LinkedIn (Riddersoft-pagina), documentpost van 11 dia's, 1080x1350
-- Status: akkoord van Laurens op 21 december; ingepland voor wo 23 december 08:15 als herinnering in de Claude-sessie
+- Status: geplaatst op LinkedIn Riddersoft op wo 23 december 2026, 08:15 (urn:li:ugcPost:7541401191793111040). Eerste reactie: tekst aan Laurens gegeven om zelf te plaatsen.
 - Carrousel: output/riddersoft-website-als-huis-carrousel.pdf
   https://raw.githubusercontent.com/smederijgroen/social-media/main/output/riddersoft-website-als-huis-carrousel.pdf
 - Bouwen: python3 riddersoft/website-als-huis/build.py <map met node_modules/@fontsource> <riddersoft-repo> <uit.html>, daarna met Chrome naar pdf
