@@ -25,11 +25,13 @@ function size(v){try{execFileSync(FF,['-i',v],{stdio:'pipe'})}catch(e){const m=S
 const hasAudio=v=>{try{execFileSync(FF,['-i',v],{stdio:'pipe'})}catch(e){return /Audio:/.test(String(e.stderr))}return false};
 const esc=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const b64=(f,t)=>`data:${t};base64,`+fs.readFileSync(f).toString('base64');
-const logos={dvs:'dvs',smederij:'smederij',vistamont:'vistamont'};
+const logos={dvs:'dvs',smederij:'smederij',vistamont:'vistamont',noel:'noel'};
 // Merkkleuren voor de omslag: achtergrond en accent.
 const KLEUR={dvs:{bg:'#2A211C',acc:'#B8860B',site:'deurenvanstaal.com',logo:130},
  smederij:{bg:'#7A3B22',acc:'#E8B27A',site:'smederijpapendrecht.nl',logo:120},
- vistamont:{bg:'#14323A',acc:'#C9A45C',site:'vistamont.nl',logo:120}};
+ vistamont:{bg:'#14323A',acc:'#C9A45C',site:'vistamont.nl',logo:120},
+ // Noël & Co (kraamcadeaus): themakleur van noelenco.nl. Zolang logos/noel-logo-transparant-donker.png ontbreekt, staat de naam als tekst.
+ noel:{bg:'#F7EEE8',acc:'#E88D7A',ink:'#3A2A25',site:'noelenco.nl',logo:120,naam:'Noël & Co',logoFile:'logos/noel-logo-transparant-donker.png'}};
 function brandFonts(){if(!FONTS)return '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Inter:wght@400;500&display=swap" rel=stylesheet>';
  const f=(n,w,p,fl)=>`@font-face{font-family:'${n}';font-weight:${w};src:url(${b64(`${FONTS}/node_modules/@fontsource/${p}/files/${fl}`,'font/woff2')})}`;
  return '<style>'+f('Playfair Display',500,'playfair-display','playfair-display-latin-500-normal.woff2')+f('Inter',400,'inter','inter-latin-400-normal.woff2')+f('Inter',500,'inter','inter-latin-500-normal.woff2')+'</style>'}
@@ -51,17 +53,18 @@ h1{font-family:'Bricolage Grotesque';font-weight:600;font-size:${j.line.length>3
 </style><div class=z><div class=merk>${logo}<span class=wm>RIDDER<span>SOFT</span></span></div><h1>${esc(j.line)}<span class=cur></span></h1>${j.sub?`<div class=sub>${esc(j.sub)}</div>`:''}<div class=kaart></div><div class=voet><div class=lijn></div><span>riddersoft.nl</span></div></div>`}
  // Merkomslag (wens Laurens 24 dec: niet saai, wel gestructureerd, herkenbaar en met kleur):
  // vaste opbouw per merk in de eigen merkkleur: wit logo, klein label, groot beeld, grote titel, webadres.
- const k=KLEUR[j.brand],logo=b64(`logos/${logos[j.brand]}-logo-transparant-wit.png`,'image/png');
+ const k=KLEUR[j.brand],lf=k.logoFile||`logos/${logos[j.brand]}-logo-transparant-wit.png`,ink=k.ink||'#fff';
+ const logo=fs.existsSync(lf)?`<img src="${b64(lf,'image/png')}">`:`<span class=wm>${esc(k.naam||j.brand)}</span>`;
  return `<!doctype html><meta charset=utf-8>${brandFonts()}<style>*{margin:0;box-sizing:border-box}
-body{width:${w}px;height:${h}px;background:${k.bg};position:relative;overflow:hidden;font-family:Inter,sans-serif;color:#fff}
+body{width:${w}px;height:${h}px;background:${k.bg};position:relative;overflow:hidden;font-family:Inter,sans-serif;color:${ink}}
 body:before{content:'';position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 0%,rgba(255,255,255,.10),rgba(255,255,255,0) 60%)}
 .z{position:absolute;left:64px;right:64px;top:${top+56}px;height:${safe-112}px;display:flex;flex-direction:column}
-.logo{text-align:center}.logo img{height:${k.logo}px}
+.logo{text-align:center;height:${k.logo}px}.logo img{height:${k.logo}px}.wm{font-family:'Playfair Display',Georgia,serif;font-size:76px;line-height:${k.logo}px;color:${ink}}
 .lab{margin-top:40px;display:flex;align-items:center;gap:18px;font-size:26px;letter-spacing:.28em;font-weight:500;color:${k.acc}}.lab:after{content:'';flex:1;height:2px;background:${k.acc};opacity:.7}
 .m{flex:1;margin-top:22px;background:#000 url("${img}") ${j.position||'center'}/cover no-repeat;outline:2px solid ${k.acc};outline-offset:10px}
 h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:${j.line.length>26?70:80}px;line-height:1.08;margin-top:46px}
-.voet{display:flex;align-items:center;gap:18px;margin-top:26px;font-size:28px;letter-spacing:.06em;color:rgba(255,255,255,.85)}.voet i{width:56px;height:2px;background:${k.acc}}
-</style><div class=z><div class=logo><img src="${logo}"></div><div class=lab>${esc(j.kicker||(j.style==='licht'?'IN 3D':'ONS WERK'))}</div><div class=m></div><h1>${esc(j.line)}</h1><div class=voet><i></i>${k.site}</div></div>`}
+.voet{display:flex;align-items:center;gap:18px;margin-top:26px;font-size:28px;letter-spacing:.06em;opacity:.85}.voet i{width:56px;height:2px;background:${k.acc}}
+</style><div class=z><div class=logo>${logo}</div><div class=lab>${esc(j.kicker||(j.style==='licht'?'IN 3D':'ONS WERK'))}</div><div class=m></div><h1>${esc(j.line)}</h1><div class=voet><i></i>${k.site}</div></div>`}
 (async()=>{const b=await chromium.launch();const done=[];fs.mkdirSync('.omslag-tmp',{recursive:true});
 for(const f of fs.readdirSync('jobs').filter(x=>x.endsWith('.json'))){const j=JSON.parse(fs.readFileSync('jobs/'+f));if(j.type!=='omslag')continue;
  const base=j.out||path.basename(j.video,'.mp4'),jpg=`output/${base}-omslag.jpg`,mp4=`output/${base}-met-omslag.mp4`;if(fs.existsSync(j.alleenBeeld?jpg:mp4))continue;
