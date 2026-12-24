@@ -12,7 +12,7 @@
 //   frame: seconde in de film voor het beeld (standaard 2)
 //   crop: [x,y,w,h] uitsnede van dat filmbeeld (standaard: het beeldvlak van tools/reel.js, 0,240,1080,1090)
 //   position: CSS background-position van het beeld (standaard center)
-//   style: "licht" voor een beeld uit een 3D-film (lichte huisstijl, beeld niet uitvergroot); zonder style: foto over het hele beeld met wit logo
+//   style: "licht" voor een beeld uit een 3D-film (label IN 3D); kicker: eigen label boven het beeld (standaard ONS WERK)
 //   out: (optioneel) andere naam voor de uitvoer; size: [w,h] van de omslag; alleenBeeld: true = alleen de omslag maken
 //   (bijvoorbeeld om in de Instagram-app als omslag van een al geplaatste reel te kiezen)
 // Uit: output/<film>-omslag.jpg en output/<film>-met-omslag.mp4 (overgeslagen als die al bestaat).
@@ -26,6 +26,13 @@ const hasAudio=v=>{try{execFileSync(FF,['-i',v],{stdio:'pipe'})}catch(e){return 
 const esc=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const b64=(f,t)=>`data:${t};base64,`+fs.readFileSync(f).toString('base64');
 const logos={dvs:'dvs',smederij:'smederij',vistamont:'vistamont'};
+// Merkkleuren voor de omslag: achtergrond en accent.
+const KLEUR={dvs:{bg:'#2A211C',acc:'#B8860B',site:'deurenvanstaal.com',logo:130},
+ smederij:{bg:'#7A3B22',acc:'#E8B27A',site:'smederijpapendrecht.nl',logo:120},
+ vistamont:{bg:'#14323A',acc:'#C9A45C',site:'vistamont.nl',logo:120}};
+function brandFonts(){if(!FONTS)return '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Inter:wght@400;500&display=swap" rel=stylesheet>';
+ const f=(n,w,p,fl)=>`@font-face{font-family:'${n}';font-weight:${w};src:url(${b64(`${FONTS}/node_modules/@fontsource/${p}/files/${fl}`,'font/woff2')})}`;
+ return '<style>'+f('Playfair Display',500,'playfair-display','playfair-display-latin-500-normal.woff2')+f('Inter',400,'inter','inter-latin-400-normal.woff2')+f('Inter',500,'inter','inter-latin-500-normal.woff2')+'</style>'}
 const FONTS=process.env.FONTS_DIR; // map met node_modules/@fontsource (voor RidderSoft-letters zonder internet)
 function rsFonts(){if(!FONTS)return '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600&family=Schibsted+Grotesk:wght@400;500&family=IBM+Plex+Sans&display=swap" rel=stylesheet>';
  const f=(n,w,p,fl)=>`@font-face{font-family:'${n}';font-weight:${w};src:url(${b64(`${FONTS}/node_modules/@fontsource/${p}/files/${fl}`,'font/woff2')})}`;
@@ -42,24 +49,19 @@ h1{font-family:'Bricolage Grotesque';font-weight:600;font-size:${j.line.length>3
 .kaart{flex:1;margin-top:48px;border-radius:28px;overflow:hidden;background:#0E1626 url("${img}") ${j.position||'center'}/cover no-repeat;box-shadow:0 30px 60px -30px rgba(22,24,28,.45)}
 .voet{display:flex;align-items:center;gap:24px;margin-top:40px;font-size:28px;color:#4E5D6E}.lijn{flex:1;height:3px;background:#2F6FE4;position:relative}.lijn:after{content:'';position:absolute;right:-6px;top:-5px;width:13px;height:13px;border-radius:50%;background:#2F6FE4}
 </style><div class=z><div class=merk>${logo}<span class=wm>RIDDER<span>SOFT</span></span></div><h1>${esc(j.line)}<span class=cur></span></h1>${j.sub?`<div class=sub>${esc(j.sub)}</div>`:''}<div class=kaart></div><div class=voet><div class=lijn></div><span>riddersoft.nl</span></div></div>`}
- if(j.style==='licht'){ // 3D-beeld uit de film: lichte huisstijl van tools/reel.js, beeld scherp op ware grootte
-  const zw=b64(`logos/${logos[j.brand]}-logo-transparant-zwart.png`,'image/png');
-  return `<!doctype html><meta charset=utf-8><style>*{margin:0;box-sizing:border-box}
-body{width:${w}px;height:${h}px;background:#f7f5f1;position:relative;overflow:hidden;font-family:Inter,sans-serif;color:#1a1a1a}
-.logo{position:absolute;top:${top+60}px;left:0;right:0;text-align:center}.logo img{height:140px}
-.m{position:absolute;left:0;right:0;top:${top+250}px;height:${safe-250-230}px;background:url("${img}") ${j.position||'center'}/cover no-repeat;border-top:1px solid #b08d57;border-bottom:1px solid #b08d57}
-.b{position:absolute;left:60px;right:60px;top:${top+safe-190}px;text-align:center}.l{width:72px;height:2px;background:#b08d57;margin:0 auto 26px}
-.t{font-size:42px;line-height:1.3;letter-spacing:.2em;font-weight:500;padding-left:.2em}</style>
-<div class=logo><img src="${zw}"></div><div class=m></div><div class=b><div class=l></div><div class=t>${esc(j.line).toUpperCase()}</div></div>`}
- const logo=b64(`logos/${logos[j.brand]}-logo-transparant-wit.png`,'image/png');
- return `<!doctype html><meta charset=utf-8><style>*{margin:0;box-sizing:border-box}
-body{width:${w}px;height:${h}px;background:#111 url("${img}") ${j.position||'center'}/cover no-repeat;position:relative;overflow:hidden;font-family:Inter,sans-serif;color:#fff}
-.gt{position:absolute;left:0;right:0;top:0;height:${top+460}px;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,0))}
-.gb{position:absolute;left:0;right:0;bottom:0;height:${h-top-safe+560}px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.7))}
-.logo{position:absolute;top:${top+70}px;left:0;right:0;text-align:center}.logo img{height:150px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
-.b{position:absolute;left:60px;right:60px;bottom:${h-top-safe+90}px;text-align:center}.l{width:72px;height:2px;background:#b08d57;margin:0 auto 28px}
-.t{font-size:44px;line-height:1.35;letter-spacing:.22em;font-weight:500;padding-left:.22em;text-shadow:0 2px 12px rgba(0,0,0,.5)}</style>
-<div class=gt></div><div class=gb></div><div class=logo><img src="${logo}"></div><div class=b><div class=l></div><div class=t>${esc(j.line).toUpperCase()}</div></div>`}
+ // Merkomslag (wens Laurens 24 dec: niet saai, wel gestructureerd, herkenbaar en met kleur):
+ // vaste opbouw per merk in de eigen merkkleur: wit logo, klein label, groot beeld, grote titel, webadres.
+ const k=KLEUR[j.brand],logo=b64(`logos/${logos[j.brand]}-logo-transparant-wit.png`,'image/png');
+ return `<!doctype html><meta charset=utf-8>${brandFonts()}<style>*{margin:0;box-sizing:border-box}
+body{width:${w}px;height:${h}px;background:${k.bg};position:relative;overflow:hidden;font-family:Inter,sans-serif;color:#fff}
+body:before{content:'';position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 0%,rgba(255,255,255,.10),rgba(255,255,255,0) 60%)}
+.z{position:absolute;left:64px;right:64px;top:${top+56}px;height:${safe-112}px;display:flex;flex-direction:column}
+.logo{text-align:center}.logo img{height:${k.logo}px}
+.lab{margin-top:40px;display:flex;align-items:center;gap:18px;font-size:26px;letter-spacing:.28em;font-weight:500;color:${k.acc}}.lab:after{content:'';flex:1;height:2px;background:${k.acc};opacity:.7}
+.m{flex:1;margin-top:22px;background:#000 url("${img}") ${j.position||'center'}/cover no-repeat;outline:2px solid ${k.acc};outline-offset:10px}
+h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:${j.line.length>26?70:80}px;line-height:1.08;margin-top:46px}
+.voet{display:flex;align-items:center;gap:18px;margin-top:26px;font-size:28px;letter-spacing:.06em;color:rgba(255,255,255,.85)}.voet i{width:56px;height:2px;background:${k.acc}}
+</style><div class=z><div class=logo><img src="${logo}"></div><div class=lab>${esc(j.kicker||(j.style==='licht'?'IN 3D':'ONS WERK'))}</div><div class=m></div><h1>${esc(j.line)}</h1><div class=voet><i></i>${k.site}</div></div>`}
 (async()=>{const b=await chromium.launch();const done=[];fs.mkdirSync('.omslag-tmp',{recursive:true});
 for(const f of fs.readdirSync('jobs').filter(x=>x.endsWith('.json'))){const j=JSON.parse(fs.readFileSync('jobs/'+f));if(j.type!=='omslag')continue;
  const base=j.out||path.basename(j.video,'.mp4'),jpg=`output/${base}-omslag.jpg`,mp4=`output/${base}-met-omslag.mp4`;if(fs.existsSync(j.alleenBeeld?jpg:mp4))continue;
