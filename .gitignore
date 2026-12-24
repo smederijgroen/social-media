@@ -3,3 +3,4 @@ node_modules/
 .tmp-*/
 blender/render/
 .artifacts/
+.omslag-tmp/

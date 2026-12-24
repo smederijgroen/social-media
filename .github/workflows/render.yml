@@ -18,6 +18,7 @@ jobs:
       - run: node tools/fetch.js
       - run: node tools/render.js
       - run: node tools/reel.js
+      - run: node tools/omslag.js
       - run: if ls jobs/probe-* >/dev/null 2>&1; then node tools/probe.js; rm -f jobs/probe-*; fi
       - name: Bewaar resultaat
         run: |
