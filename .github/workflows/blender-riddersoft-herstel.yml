@@ -1,48 +1,24 @@
-# Herstel: deel 5 (beeld 150-179) opnieuw in kleine stukken, samengevoegd met de delen van een eerdere run.
-# Rendert de RidderSoft-reel met het bureau (blender/riddersoft_bureau.py) in 25 stukken en bewaart het beeld zonder tekst.
-name: Blender RidderSoft-bureau herstel
+# Voegt de gerenderde delen van twee runs en de losse beelden in riddersoft/nieuwe-website/herstel/ samen tot een film zonder tekst.
+name: Blender RidderSoft-bureau samenvoegen
 on:
   push:
-    paths: ['riddersoft/nieuwe-website/herstel.json']
+    paths: ['riddersoft/nieuwe-website/herstel/**']
 permissions:
   contents: write
   actions: read
-concurrency: blender-riddersoft-herstel-${{ github.ref }}
 jobs:
-  render:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      max-parallel: 20
-      matrix:
-        deel: [150, 152, 154, 156, 158, 160, 162, 164, 166, 168, 170, 172, 174, 176, 178]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.13' }
-      - run: pip install -q bpy==5.3.1
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null
-      - name: Renderen
-        run: |
-          mkdir -p sl st
-          ffmpeg -v error -i riddersoft/nieuwe-website/scherm-laptop.mp4 -start_number 0 sl/%04d.png
-          ffmpeg -v error -i riddersoft/nieuwe-website/scherm-telefoon.mp4 -start_number 0 st/%04d.png
-          python blender/riddersoft_bureau.py --beelden ${{ matrix.deel }}-$(( ${{ matrix.deel }} + 1 )) --samples $(jq .samples riddersoft/nieuwe-website/render.json) --laptop sl --telefoon st --out beelden
-          test "$(ls beelden | wc -l)" = 2
-      - uses: actions/upload-artifact@v4
-        with: { name: 'beelden-${{ matrix.deel }}', path: beelden/, retention-days: 3 }
   samen:
-    needs: render
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { path: beelden, pattern: 'beelden-*', merge-multiple: true, run-id: '51800364893', github-token: '${{ github.token }}' }
       - uses: actions/download-artifact@v4
-        with: { path: beelden, pattern: 'beelden-*', merge-multiple: true }
+        with: { path: beelden, pattern: 'beelden-*', merge-multiple: true, run-id: '51816890012', github-token: '${{ github.token }}' }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - run: |
+          cp riddersoft/nieuwe-website/herstel/*.jpg beelden/
           test "$(ls beelden | wc -l)" = 750
           ffmpeg -v error -y -framerate 30 -i beelden/%04d.jpg -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p output/riddersoft-bureau-beeld.mp4
           git config user.name "social-render"
