@@ -1,7 +1,7 @@
 # RidderSoft LinkedIn: open over prijzen (campagne post 5)
 
 - Datum: do 7 januari 2027, 11:30
-- Kanaal: LinkedIn (Riddersoft-pagina), zelf plaatsen
+- Kanaal: LinkedIn (Riddersoft-pagina); Claude plaatst via Windsor met geplande taak trig_01AWXY7XkUjLrgVTmjTMHW7s (wens Laurens 25 december). Eerste reactie wordt riddersoft.nl/pakketten (kennisbanklink gaf een 404)
 - Status: akkoord van Laurens op 24 december 2026, goedgekeurd in Smederij-CMS (zelf plaatsen op LinkedIn; id bb9aca11-b7ca-4262-af78-c00627a4b729)
 - Bron tekst en prijzen: riddersoft/lancering/campagne.md, post 5 (ongewijzigd). riddersoft.nl en de repo smederijgroen/riddersoft waren vanuit deze run niet bereikbaar, dus de prijzen zijn niet opnieuw tegen de site gecontroleerd.
 - Beeld: output/riddersoft-open-over-prijzen.jpg (1080x1350), gemaakt met riddersoft/prijzen/build.py (huisstijl van herroepingsknop/beloftes)
