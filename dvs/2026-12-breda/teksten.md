@@ -1,6 +1,6 @@
 # Taatsdeur Breda: teksten per kanaal (Deuren van Staal)
 
-Status: akkoord van Laurens op 25 december 2026. Instagram (via het CMS) en LinkedIn (via Windsor) voor woensdag 30 december 2026, 12:00. TikTok plaatst Laurens zelf.
+Status: akkoord van Laurens op 25 december 2026. Gepland voor woensdag 30 december 2026, 12:00: Instagram via het CMS, LinkedIn en TikTok via Make. De eerste LinkedIn-reactie volgt automatisch rond 12:10 via Windsor.
 
 ## Instagram (output/dvs-taatsdeur-breda-instagram.mp4 of output/dvs-taatsdeur-breda-post-instagram.jpg)
 
@@ -32,7 +32,7 @@ Werkt u aan een project met een hoge doorgang? Wat is daar de lastigste keuze: d
 
 #stalendeuren #interieurbouw #maatwerk
 
-Eerste reactie (zelf plaatsen): Meer stalen deuren op maat vindt u op https://deurenvanstaal.com
+Eerste reactie (gaat automatisch): Meer stalen deuren op maat vindt u op https://deurenvanstaal.com
 
 ## Stem in de Instagram-reel (ElevenLabs, "Ido")
 
