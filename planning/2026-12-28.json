@@ -1,5 +1,24 @@
 [
  {
+  "dag": "Zaterdag 26 december",
+  "posts": [
+   {
+    "merk": "Deuren van Staal",
+    "onderwerp": "Deur met rookglas in Haarlem",
+    "beeld": "output/dvs-deur-rookglas-haarlem-post.jpg",
+    "linkedin": "Helder glas is niet altijd de beste keuze.\n\nIn deze woning in Haarlem maakten we een zwarte stalen deur met rookglas. Het licht komt erdoor en de ruimte erachter is minder scherp te zien.\n\nWanneer kiest u voor getint glas?",
+    "kanalen": "LinkedIn + Google 12:10, TikTok 19:00, Instagram staat al klaar"
+   },
+   {
+    "merk": "Smederij Papendrecht",
+    "onderwerp": "Hekwerk rond een zoldervide",
+    "beeld": "output/smederij-zoldervide-post.jpg",
+    "linkedin": "Een open vide geeft licht, maar vraagt ook om een veilige rand.\n\nRond deze zoldervide maakten we een zwart stalen hekwerk met staanders en liggende regels, aan beide kanten van de loopvlonder. Strak staal naast oude balken.\n\nCombineert u in renovaties graag oud hout met nieuw staal?",
+    "kanalen": "LinkedIn + Google 12:10, Instagram staat al klaar"
+   }
+  ]
+ },
+ {
   "dag": "Maandag 28 december",
   "posts": [
    {
@@ -83,25 +102,6 @@
     "onderwerp": "Nieuwjaar, balkonhek in Papendrecht",
     "beeld": "output/smederij-balkonhek-papendrecht-post.jpg",
     "linkedin": "Een goed en gezond 2027 gewenst, ook namens iedereen in de werkplaats.\n\nOp de foto: een zwart balkonhek met rechte spijlen dat we maakten voor een woning in Papendrecht.\n\nWat gaat u dit jaar bouwen of verbouwen?",
-    "kanalen": "LinkedIn + Google 12:10, Instagram staat al klaar"
-   }
-  ]
- },
- {
-  "dag": "Zaterdag 2 januari",
-  "posts": [
-   {
-    "merk": "Deuren van Staal",
-    "onderwerp": "Deur met rookglas in Haarlem",
-    "beeld": "output/dvs-deur-rookglas-haarlem-post.jpg",
-    "linkedin": "Helder glas is niet altijd de beste keuze.\n\nIn deze woning in Haarlem maakten we een zwarte stalen deur met rookglas. Het licht komt erdoor en de ruimte erachter is minder scherp te zien.\n\nWanneer kiest u voor getint glas?",
-    "kanalen": "LinkedIn + Google 12:10, TikTok 19:00, Instagram staat al klaar"
-   },
-   {
-    "merk": "Smederij Papendrecht",
-    "onderwerp": "Hekwerk rond een zoldervide",
-    "beeld": "output/smederij-zoldervide-post.jpg",
-    "linkedin": "Een open vide geeft licht, maar vraagt ook om een veilige rand.\n\nRond deze zoldervide maakten we een zwart stalen hekwerk met staanders en liggende regels, aan beide kanten van de loopvlonder. Strak staal naast oude balken.\n\nCombineert u in renovaties graag oud hout met nieuw staal?",
     "kanalen": "LinkedIn + Google 12:10, Instagram staat al klaar"
    }
   ]
