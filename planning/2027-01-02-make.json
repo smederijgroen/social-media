@@ -1,0 +1,50 @@
+[
+ {
+  "datum": "2027-01-02",
+  "merk": "Deuren van Staal",
+  "media_url": "https://raw.githubusercontent.com/smederijgroen/social-media/main/output/dvs-raster-leidschendam-post.jpg",
+  "alt": "Brede stalen taatsdeur met gebogen roedes in Leidschendam, gemaakt door Deuren van Staal",
+  "status": "akkoord",
+  "sleutel": "2027-01-02-dvs-linkedin",
+  "kanaal": "linkedin_foto",
+  "doel": "urn:li:organization:110471990",
+  "tekst": "Een brede doorgang vraagt niet altijd om twee deuren.\n\nIn deze woning in Leidschendam maakten we één extra brede taatsdeur in Light Bronze, met gebogen roedes in het glas. Het stelkozijn kreeg dezelfde kleur, zodat deur en kozijn één geheel vormen.\n\nKiest u bij een brede opening voor één grote deur of voor twee smalle?\n\n#stalendeuren #taatsdeur #interieurbouw",
+  "eerste_reactie": "Meer projecten bekijken: https://deurenvanstaal.com"
+ },
+ {
+  "datum": "2027-01-02",
+  "merk": "Deuren van Staal",
+  "media_url": "https://raw.githubusercontent.com/smederijgroen/social-media/main/output/dvs-raster-leidschendam-post.jpg",
+  "alt": "Brede stalen taatsdeur met gebogen roedes in Leidschendam, gemaakt door Deuren van Staal",
+  "status": "akkoord",
+  "sleutel": "2027-01-02-dvs-google",
+  "kanaal": "google",
+  "doel": "accounts/103921094004008514310/locations/8343567733420254639",
+  "tekst": "Eén extra brede taatsdeur in plaats van twee deuren. In Leidschendam maakten we hem in Light Bronze, met gebogen roedes in het glas. Ook een brede doorgang? Stuur ons je maten.",
+  "link": "https://deurenvanstaal.com"
+ },
+ {
+  "datum": "2027-01-02",
+  "merk": "Smederij Papendrecht",
+  "media_url": "https://raw.githubusercontent.com/smederijgroen/social-media/main/output/smederij-raster-boogspiegel-post.jpg",
+  "alt": "Hoge spiegel met boog in een smalle zwarte stalen lijst, gemaakt door Smederij Papendrecht",
+  "status": "akkoord",
+  "sleutel": "2027-01-02-smederij-linkedin",
+  "kanaal": "linkedin_foto",
+  "doel": "urn:li:organization:110473011",
+  "tekst": "Een spiegel kan een hal groter laten lijken, als de lijst niet te veel ruimte inneemt.\n\nVoor deze hal maakten we een hoge spiegel in een smalle zwarte stalen lijst, met een boog bovenin. De spiegel zelf blijft het grootste vlak.\n\nWerkt u in uw ontwerpen weleens met spiegels op maat?\n\n#spiegelopmaat #interieurontwerp #maatwerk",
+  "eerste_reactie": "Meer projecten bekijken: https://smederijpapendrecht.nl"
+ },
+ {
+  "datum": "2027-01-02",
+  "merk": "Smederij Papendrecht",
+  "media_url": "https://raw.githubusercontent.com/smederijgroen/social-media/main/output/smederij-raster-boogspiegel-post.jpg",
+  "alt": "Hoge spiegel met boog in een smalle zwarte stalen lijst, gemaakt door Smederij Papendrecht",
+  "status": "akkoord",
+  "sleutel": "2027-01-02-smederij-google",
+  "kanaal": "google",
+  "doel": "accounts/103921094004008514310/locations/18284934931465401891",
+  "tekst": "Een hoge spiegel in een smalle zwarte stalen lijst, met een boog bovenin. Gemaakt in onze werkplaats in Papendrecht. Zelf een maat in gedachten? Stuur ons een berichtje.",
+  "link": "https://smederijpapendrecht.nl"
+ }
+]
