@@ -2,13 +2,13 @@
 
 - Datum: reel nog te bepalen, carrousel za 26 december 2026 10:00
 - Kanaal: Instagram ridder.soft
-- Status: carrousel akkoord van Laurens (25 december 2026) voor za 26 december 10:00, nog niet geplaatst. De eerste reel (getekend) is ingetrokken: Laurens wil hem echter, met Blender. Nieuwe versie in de maak, vraagt opnieuw akkoord. NIET PLAATSEN: output/riddersoft-nieuwe-website-reel.mp4.
+- Status: carrousel akkoord van Laurens (25 december 2026) voor za 26 december 10:00, nog niet geplaatst. De eerste reel (getekend) is ingetrokken: Laurens wil hem echter, met Blender. De Blender-versie is klaar en wacht op akkoord. NIET PLAATSEN: output/riddersoft-nieuwe-website-reel.mp4.
 - Feiten: riddersoft.nl (src/lib/cms). Alle schermen zijn getekende voorbeelden, geen klantwerk. De webshop is maatwerk, geen standaard module.
 - Blender-reel: blender/riddersoft_bureau.py, schermen.py/schermen.js en tekst.py; renderen via .github/workflows/blender-riddersoft.yml (riddersoft/nieuwe-website/render.json).
 - Bouw: riddersoft/nieuwe-website/ (reel.py, post.py, film.js, post.js). Geen betaalde diensten gebruikt. Muziek: music/track.mp3.
 
 ## Reel "Compleet opnieuw beginnen?" (1080x1920, 25 s, zonder stem)
-output/riddersoft-nieuwe-website-reel.mp4, omslag output/riddersoft-nieuwe-website-reel-omslag.jpg
+output/riddersoft-nieuwe-website-blender-reel.mp4, omslag output/riddersoft-nieuwe-website-blender-reel-omslag.jpg (de versie zonder 'blender' in de naam is ingetrokken)
 
 Soms is opnieuw beginnen makkelijker dan blijven oplappen.
 
