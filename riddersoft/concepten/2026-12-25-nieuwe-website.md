@@ -1,9 +1,10 @@
 # RidderSoft Instagram: compleet nieuwe website (reel en carrousel)
 
-- Datum: reel vr 25 december 2026 17:30, carrousel za 26 december 2026 10:00
+- Datum: reel nog te bepalen, carrousel za 26 december 2026 10:00
 - Kanaal: Instagram ridder.soft
-- Status: akkoord van Laurens op 25 december 2026 (reel vandaag, post morgen). Ingepland in de Claude-sessie, nog niet geplaatst.
+- Status: carrousel akkoord van Laurens (25 december 2026) voor za 26 december 10:00, nog niet geplaatst. De eerste reel (getekend) is ingetrokken: Laurens wil hem echter, met Blender. Nieuwe versie in de maak, vraagt opnieuw akkoord. NIET PLAATSEN: output/riddersoft-nieuwe-website-reel.mp4.
 - Feiten: riddersoft.nl (src/lib/cms). Alle schermen zijn getekende voorbeelden, geen klantwerk. De webshop is maatwerk, geen standaard module.
+- Blender-reel: blender/riddersoft_bureau.py, schermen.py/schermen.js en tekst.py; renderen via .github/workflows/blender-riddersoft.yml (jobs/riddersoft-bureau.json).
 - Bouw: riddersoft/nieuwe-website/ (reel.py, post.py, film.js, post.js). Geen betaalde diensten gebruikt. Muziek: music/track.mp3.
 
 ## Reel "Compleet opnieuw beginnen?" (1080x1920, 25 s, zonder stem)
