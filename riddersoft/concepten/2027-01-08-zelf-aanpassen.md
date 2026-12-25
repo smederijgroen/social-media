@@ -2,7 +2,7 @@
 
 - Datum: vr 8 januari 2027, 08:15
 - Kanaal: LinkedIn (Riddersoft-pagina), zelf plaatsen
-- Status: concept, wacht op akkoord van Laurens. Smederij-CMS id 13fffebc-6ad9-4a49-892a-76c526b4842e (platform linkedin; het Instagram-account deurenvanstaal is alleen een opslaglabel)
+- Status: akkoord van Laurens op 25 december, goedgekeurd in Smederij-CMS (zelf plaatsen op LinkedIn). Smederij-CMS id 13fffebc-6ad9-4a49-892a-76c526b4842e (platform linkedin; het Instagram-account deurenvanstaal is alleen een opslaglabel)
 - Geen campagnepost voor deze dag (campagne.md: post 5 op 7 januari, post 6 op 12 januari); nieuwe post in dezelfde stem.
 - Feiten uit campagne.md: blog 1 ("Een beheeromgeving waarin u modellen en opties zelf aanpast"), blog 3 ("Onze websites hebben een eigen beheeromgeving voor teksten, foto's en projecten") en de belofte "Reactie binnen 1 werkdag. U praat met degene die het bouwt."
 - Beeld: output/riddersoft-zelf-aanpassen.jpg (1080x1350), gemaakt met riddersoft/zelf-aanpassen/build.py (huisstijl van herroepingsknop/prijzen)
