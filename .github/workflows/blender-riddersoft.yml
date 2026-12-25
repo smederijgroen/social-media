@@ -2,7 +2,7 @@
 name: Blender RidderSoft-bureau
 on:
   push:
-    paths: ['jobs/riddersoft-bureau.json']
+    paths: ['riddersoft/nieuwe-website/render.json']
 permissions:
   contents: write
 concurrency: blender-riddersoft-${{ github.ref }}
@@ -26,7 +26,7 @@ jobs:
           mkdir -p sl st
           ffmpeg -v error -i riddersoft/nieuwe-website/scherm-laptop.mp4 -start_number 0 sl/%04d.png
           ffmpeg -v error -i riddersoft/nieuwe-website/scherm-telefoon.mp4 -start_number 0 st/%04d.png
-          python blender/riddersoft_bureau.py --beelden $(( ${{ matrix.deel }} * 30 ))-$(( ${{ matrix.deel }} * 30 + 29 )) --samples $(jq .samples jobs/riddersoft-bureau.json) --laptop sl --telefoon st --out beelden
+          python blender/riddersoft_bureau.py --beelden $(( ${{ matrix.deel }} * 30 ))-$(( ${{ matrix.deel }} * 30 + 29 )) --samples $(jq .samples riddersoft/nieuwe-website/render.json) --laptop sl --telefoon st --out beelden
           test "$(ls beelden | wc -l)" = 30
       - uses: actions/upload-artifact@v4
         with: { name: 'beelden-${{ matrix.deel }}', path: beelden/, retention-days: 3 }
