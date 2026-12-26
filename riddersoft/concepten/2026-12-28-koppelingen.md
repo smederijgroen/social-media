@@ -2,7 +2,7 @@
 
 - Datum: ma 28 december 2026, 11:30
 - Kanaal: LinkedIn (Riddersoft-pagina); na akkoord plaatst Claude via Windsor met een eenmalige geplande taak
-- Status: concept (gemaakt 26 december 2026), wacht op akkoord van Laurens
+- Status: akkoord van Laurens op 26 december 2026; geplande taak plaatst op 28 december 11:30
 - Geen campagnepost voor deze dag. campagne.md had rust van 23 december t/m 4 januari; de wens van 26 december (elke dag behalve zondag) gaat voor.
 - Feiten: riddersoft.nl, dienst Koppelingen en integraties (koppelingen met boekhouding, e-mail en agenda; eenmalig invoeren, overal beschikbaar) en campagne.md (vaste prijs vooraf).
 - Beeld: output/riddersoft-koppelingen.jpg (1080x1350), gemaakt met riddersoft/koppelingen/build.py
