@@ -2,7 +2,7 @@
 
 - Datum: di 5 januari 2027, 08:15
 - Kanaal: LinkedIn (Riddersoft-pagina), zelf plaatsen
-- Status: concept (gemaakt 23 december 2026), wacht op akkoord van Laurens. Concept in Smederij-CMS: 8cd96c64-db2b-4687-bb5e-87c8112618e4
+- Status: akkoord van Laurens op 26 december 2026. Geplande taak trig_01Ej7oWMVFLhEsBeU5Wkem4t plaatst op 5 januari 08:15 via Windsor, met eerste reactie. CMS: 8cd96c64-db2b-4687-bb5e-87c8112618e4 (alleen administratie)
 - CMS-film: https://yfuarhumczlkxtymborq.supabase.co/storage/v1/object/public/media/social/riddersoft-3d-tekenwerk-mxzruz6t.mp4
 - Bron tekst: riddersoft/lancering/campagne.md, post 4 (ongewijzigd; prijzen uit campagne.md en blog 2)
 - Film ("film 2"): output/riddersoft-3d-tekenwerk.mp4 (1080x1350, 43,8 s), omslag output/riddersoft-3d-tekenwerk-cover.jpg

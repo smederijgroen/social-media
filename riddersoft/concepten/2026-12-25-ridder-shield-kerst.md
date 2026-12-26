@@ -40,3 +40,6 @@ RidderShield is een van onze gratis WordPress-plugins.
 Wanneer heeft iemand voor het laatst naar de beveiliging van uw site gekeken?
 
 De oude kerstversie (04407f10) staat nog goedgekeurd op 25 december en kan in het CMS niet meer worden aangepast; niet plaatsen.
+
+## Akkoord (26 december)
+Nieuwe versie voor wo 6 januari 2027 08:15 is akkoord van Laurens. Geplande taak trig_01FKp75gVVfQz6VbS33tcjf3 plaatst via Windsor, met eerste reactie.
