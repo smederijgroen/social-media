@@ -1,0 +1,47 @@
+# Rendert de RidderSoft-reel met het bureau (blender/riddersoft_bureau.py) in 25 stukken en bewaart het beeld zonder tekst.
+name: Blender RidderSoft-bureau
+on:
+  push:
+    paths: ['riddersoft/nieuwe-website/render.json']
+permissions:
+  contents: write
+concurrency: blender-riddersoft-${{ github.ref }}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        deel: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: pip install -q bpy==5.3.1
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null
+      - name: Renderen
+        run: |
+          mkdir -p sl st
+          ffmpeg -v error -i riddersoft/nieuwe-website/scherm-laptop.mp4 -start_number 0 sl/%04d.png
+          ffmpeg -v error -i riddersoft/nieuwe-website/scherm-telefoon.mp4 -start_number 0 st/%04d.png
+          python blender/riddersoft_bureau.py --beelden $(( ${{ matrix.deel }} * 30 ))-$(( ${{ matrix.deel }} * 30 + 29 )) --samples $(jq .samples riddersoft/nieuwe-website/render.json) --laptop sl --telefoon st --out beelden
+          test "$(ls beelden | wc -l)" = 30
+      - uses: actions/upload-artifact@v4
+        with: { name: 'beelden-${{ matrix.deel }}', path: beelden/, retention-days: 3 }
+  samen:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: beelden, pattern: 'beelden-*', merge-multiple: true }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: |
+          test "$(ls beelden | wc -l)" = 750
+          ffmpeg -v error -y -framerate 30 -i beelden/%04d.jpg -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p output/riddersoft-bureau-beeld.mp4
+          git config user.name "social-render"
+          git config user.email "info@smederijpapendrecht.nl"
+          git add output/riddersoft-bureau-beeld.mp4
+          git commit -m "RidderSoft-bureau: gerenderd beeld zonder tekst" && git pull --rebase && git push
