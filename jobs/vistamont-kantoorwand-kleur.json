@@ -1,0 +1,26 @@
+{"id": "vistamont-kantoorwand-kleur", "type": "reel", "brand": "vistamont", "fit": "contain", "fadeOut": 0.9, "vh": 1000, "url": "https://app.smederijpapendrecht.nl/embed-kantoorwand.html?brand=vistamont", "cta": "vistamont.nl", "capture": [
+{"orbit": {"dx": -3, "steps": 30}, "do": [{"click": "Links haaks", "exact": true, "pause": 1500}, {"click": "2. Deuren", "pause": 1000}, {"click": "Taatsdeur", "exact": true, "pause": 1000}, {"click": "Dubbel", "exact": true, "pause": 1000}, {"click": "5. Glas & kleur", "pause": 1000}, {"click": "Dennengroen (RAL 6009)", "exact": true}, {"click": "Hoek", "exact": true}], "wait": 15000},
+{"hero": true, "do": [{"click": "Voor", "exact": true}], "wait": 6000},
+{"hero": true, "do": [{"click": "Hoek", "exact": true, "pause": 800}, {"click": "Staalblauw (RAL 5011)", "exact": true}], "wait": 7000},
+{"hero": true, "do": [{"click": "Grijsbruin (RAL 8019)", "exact": true}], "wait": 6000},
+{"hero": true, "do": [{"click": "Zuiverwit (RAL 9010)", "exact": true}], "wait": 6000},
+{"hero": true, "do": [{"click": "Antraciet (RAL 7016)", "exact": true}], "wait": 6000},
+{"hero": true, "do": [{"click": "Zwart (RAL 9005)", "exact": true}], "wait": 6000},
+{"do": [{"click": "Dennengroen (RAL 6009)", "exact": true}], "wait": 5000},
+{"hero": true, "do": [{"click": "Brons", "exact": true}], "wait": 6000},
+{"hero": true, "do": [{"click": "Helder 33.1", "exact": true, "pause": 800}, {"click": "7. Interieur", "pause": 1000}, {"click": "Baksteen", "exact": true, "pause": 800}, {"click": "Betonvloer", "exact": true}], "wait": 8000},
+{"hero": true, "do": [{"click": "Binnen", "exact": true}], "wait": 7000}
+], "play": [
+{"c": 0, "text": "Een stalen kantoorwand hoeft niet zwart te zijn", "beats": 7},
+{"c": 1, "text": "Dit is dennengroen", "beats": 4},
+{"c": 2, "text": "Staalblauw", "beats": 4},
+{"c": 3, "text": "Grijsbruin", "beats": 4},
+{"c": 4, "text": "Zuiverwit", "beats": 4},
+{"c": 5, "text": "Antraciet", "beats": 4},
+{"c": 6, "text": "Of toch gewoon zwart", "beats": 4},
+{"c": 7, "text": "Probeer de kleuren zelf in 3D", "beats": 4},
+{"c": 8, "text": "Groen met bronskleurig glas", "beats": 4},
+{"c": 9, "text": "Groen tegen baksteen", "beats": 4},
+{"c": 10, "text": "Zo kijk je van binnen naar buiten", "beats": 4},
+{"end": true, "text": "Welke kleur past bij jouw kantoor?", "beats": 8}
+], "musicStart": 47.9, "logoHeight": 130}
