@@ -1,6 +1,6 @@
 # RidderSoft op Instagram: website, koppelingen en eigen systeem
 
-Status: wacht op akkoord van Laurens. Nog niets ingepland of geplaatst.
+Status: goedgekeurd door Laurens op 27 december 2026 ("Alles inplannen"). Ingepland als eenmalige geplande taken op de tijden hieronder, plaatsing via Windsor. Nog niet geplaatst.
 Account: ridder.soft (Windsor 17841438912096473). Beelden en stem: `riddersoft/eigen-systeem/`.
 De schermen zijn echte RidderSoft-schermen met verzonnen voorbeeldgegevens.
 
