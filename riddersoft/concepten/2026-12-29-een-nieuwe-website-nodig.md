@@ -1,7 +1,7 @@
 # RidderSoft Instagram: Een nieuwe website nodig?
 
-- Voorstel: di 29 december 2026, 17:30, Instagram (ridder.soft)
-- Status: concept, wacht op akkoord van Laurens op tekst, omslag en tijd. Niet ingepland.
+- Planning: di 29 december 2026, 17:30, Instagram (ridder.soft)
+- Status: akkoord van Laurens op 27 december 2026 (keuzekaart). Ingepland als eenmalige taak voor 29 december 17:30 via Windsor. Nog niet geplaatst.
 - Reel: output/riddersoft-reel-nieuwe-website.mp4 (1080x1920, 21 s, stem Ido en vaste muziek)
 - Omslag: output/riddersoft-reel-nieuwe-website-cover.jpg
 - Bron: output/riddersoft-film-nieuwe-website.mp4 (1080x1350). Beeld en geluid zijn gelijk; alleen de effen achtergrond is boven en onder doorgetrokken:
