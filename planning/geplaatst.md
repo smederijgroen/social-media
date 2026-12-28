@@ -7,3 +7,5 @@ datum | soort | id | resultaat
 2026-12-26 | eerste reactie LinkedIn Smederij Papendrecht | 2026-12-26-smederij-linkedin | geplaatst, urn:li:comment:(urn:li:activity:7542547317443293184,7542556400510558208)
 2026-12-28 | verhaal vistamont | d3a50009-efd9-463b-9346-cd1e7d208b49 | geplaatst, media 18113959853365833
 2026-12-28 | eerste reactie LinkedIn Deuren van Staal | 2026-12-28-dvs-linkedin | geplaatst, urn:li:comment:(urn:li:activity:7543272057996861440,7543280943940239360)
+2026-12-28 | LinkedIn-video Smederij Papendrecht (hersteld, akkoord Laurens) | 2026-12-28-smederij-linkedin | geplaatst, urn:li:ugcPost:7543365391595511808
+2026-12-28 | eerste reactie LinkedIn Smederij Papendrecht | 2026-12-28-smederij-linkedin | geplaatst, urn:li:comment:(urn:li:ugcPost:7543365391595511808,7543365452190617600)
