@@ -9,3 +9,5 @@ datum | soort | id | resultaat
 2026-12-28 | eerste reactie LinkedIn Deuren van Staal | 2026-12-28-dvs-linkedin | geplaatst, urn:li:comment:(urn:li:activity:7543272057996861440,7543280943940239360)
 2026-12-28 | LinkedIn-video Smederij Papendrecht (hersteld, akkoord Laurens) | 2026-12-28-smederij-linkedin | geplaatst, urn:li:ugcPost:7543365391595511808
 2026-12-28 | eerste reactie LinkedIn Smederij Papendrecht | 2026-12-28-smederij-linkedin | geplaatst, urn:li:comment:(urn:li:ugcPost:7543365391595511808,7543365452190617600)
+2026-12-28 | verhaal deurenvanstaal | d2b37c6e-63f8-4bc3-9603-ca491245e7b3 | geplaatst, media 17977581186198751
+2026-12-28 | verhaal smederijpapendrecht | 61f46fed-b85c-4f51-b88d-81c4d5ee4c16 | geplaatst, media 18158352886558603
