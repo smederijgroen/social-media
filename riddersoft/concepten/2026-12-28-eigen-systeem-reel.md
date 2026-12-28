@@ -1,8 +1,8 @@
 # RidderSoft op Instagram: website, koppelingen en eigen systeem
 
-Status: goedgekeurd door Laurens op 27 december 2026 ("Alles inplannen"). Ingepland als eenmalige geplande taken op de tijden hieronder, plaatsing via Windsor. Nog niet geplaatst.
+Status: goedgekeurd door Laurens op 27 december 2026 ("Alles inplannen"). Ingepland als eenmalige geplande taken op de tijden hieronder, plaatsing via Windsor. De reel is geplaatst op 28 december 2026 om 17:31: https://www.instagram.com/reel/Dhf78tMqkgq/. Carrousel en verhaal volgen nog.
 
-Facebook: Laurens vroeg op 27 december 2026 om alles van Instagram ook op Facebook van RidderSoft te zetten. De reel, carrousel en het verhaal staan daarom op dezelfde dagen en tijden ook voor Facebook ingepland (reel en carrousel via Make, met eerste reactie, verhaal via Windsor).
+Facebook: de reel staat sinds 28 december 2026, 17:32 online: https://www.facebook.com/reel/1490920049900460/. Laurens vroeg op 27 december 2026 om alles van Instagram ook op Facebook van RidderSoft te zetten. De reel, carrousel en het verhaal staan daarom op dezelfde dagen en tijden ook voor Facebook ingepland (reel en carrousel via Make, met eerste reactie, verhaal via Windsor).
 Account: ridder.soft (Windsor 17841438912096473). Beelden en stem: `riddersoft/eigen-systeem/`.
 De schermen zijn echte RidderSoft-schermen met verzonnen voorbeeldgegevens.
 
