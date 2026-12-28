@@ -345,6 +345,8 @@ SHOTS = {
     "P2S": (1, [((-3.4, -10.2, 1.6), (-0.3, -0.9, TV + 0.2), 28)]),
     # vanuit de pui naar buiten
     "P3": (1, [((1.3, -0.25, TV + 1.55), (-2.2, -3.6, TV + 0.3), 22)]),
+    # op het balkon, meer naar beneden: glas, tafel en tuin, weinig lucht (post 22 januari 2027)
+    "P4": (1, [((-2.15, -0.3, TV + 1.5), (1.3, -4.6, TV - 2.3), 22)]),
 }
 nfr, keys = SHOTS[SHOT]
 tgt = bpy.data.objects.new("Doel", None); sc.collection.objects.link(tgt)
