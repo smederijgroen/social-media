@@ -1,14 +1,14 @@
 # RidderSoft LinkedIn: welke aanvraag kunt u vandaag beantwoorden?
 
-- Datum: ma 4 januari 2027, 08:15
+- Datum: ma 11 januari 2027, 08:15
 - Kanaal: LinkedIn (RidderSoft-pagina 147119137); na akkoord plaatst Claude via Windsor met een eenmalige geplande taak
 - Status: concept, wacht op akkoord van Laurens
-- Geen campagnepost voor deze dag. Onderwerp sluit aan op campagne.md, post 2 (complete aanvragen), die niet op de pagina staat. Geen branches, prijzen of klanten genoemd; de twee aanvragen op het beeld zijn voorbeelden.
+- Verplaatst van 4 januari, want daar staat de carrousel over Bert Vos al. Onderwerp sluit aan op campagne.md, post 2 (complete aanvragen), die niet op de pagina staat. Geen branches, prijzen of klanten genoemd; de twee aanvragen op het beeld zijn voorbeelden.
 - Beeld: output/riddersoft-complete-aanvraag.jpg (1080x1350), gemaakt met riddersoft/complete-aanvraag/build.py
 
 ## Tekst
 
-De eerste werkdag van het jaar. In uw mailbox staan twee aanvragen.
+Maandagochtend. In uw mailbox staan twee aanvragen.
 
 De eerste: graag een prijs, kunt u mij bellen?
 

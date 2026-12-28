@@ -1,4 +1,4 @@
-"""RidderSoft LinkedIn-beeld, 4 januari 2027: twee berichten naast elkaar, een leeg en een compleet. 1 beeld, 1080x1350.
+"""RidderSoft LinkedIn-beeld, 11 januari 2027: twee berichten naast elkaar, een leeg en een compleet. 1 beeld, 1080x1350.
 Het voorbeeld is verzonnen en heet op het beeld ook 'voorbeeld'. Huisstijl van riddersoft/herroepingsknop/build.py.
 Gebruik: python3 build.py <map-met-node_modules> <uit.html>. Daarna met Chrome als jpg opslaan (1080x1350)."""
 import sys, os
