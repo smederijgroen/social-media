@@ -2,9 +2,10 @@
 
 - Datum: za 9 januari 2027, 10:00
 - Kanaal: LinkedIn (RidderSoft-pagina 147119137); na akkoord plaatst Claude via Windsor met een eenmalige geplande taak
-- Status: concept, wacht op akkoord van Laurens
+- Status: ingepland, akkoord van Laurens op 29 december 2026 (post en eerste reactie)
 - Sluit aan op vraag 1 van de aanvraag-scan (campagne.md, post 6, gepland rond 12 januari). Geen branches, prijzen, cijfers of klanten genoemd.
 - Beeld: output/riddersoft-wat-weet-chatgpt.jpg (1080x1350), gemaakt met riddersoft/wat-weet-chatgpt/build.py
+- Alt-tekst: Drie vragen om aan ChatGPT te stellen over uw eigen bedrijf: wat doet het bedrijf, wie kan dit in de buurt doen en hoe vraag ik een offerte aan
 
 ## Tekst
 

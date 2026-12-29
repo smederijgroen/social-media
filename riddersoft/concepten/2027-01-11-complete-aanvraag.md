@@ -2,9 +2,10 @@
 
 - Datum: ma 11 januari 2027, 08:15
 - Kanaal: LinkedIn (RidderSoft-pagina 147119137); na akkoord plaatst Claude via Windsor met een eenmalige geplande taak
-- Status: concept, wacht op akkoord van Laurens
+- Status: ingepland, akkoord van Laurens op 29 december 2026 (post en eerste reactie)
 - Verplaatst van 4 januari, want daar staat de carrousel over Bert Vos al. Onderwerp sluit aan op campagne.md, post 2 (complete aanvragen), die niet op de pagina staat. Geen branches, prijzen of klanten genoemd; de twee aanvragen op het beeld zijn voorbeelden.
 - Beeld: output/riddersoft-complete-aanvraag.jpg (1080x1350), gemaakt met riddersoft/complete-aanvraag/build.py
+- Alt-tekst: Twee voorbeelden van een aanvraag onder elkaar: een los berichtje om een prijs en een complete aanvraag met model, maten, aantal, datum en foto
 
 ## Tekst
 
