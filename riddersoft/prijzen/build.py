@@ -1,11 +1,11 @@
 """RidderSoft LinkedIn-beeld: open over prijzen (campagne post 5). 1 beeld, 1080x1350.
-Prijzen uit riddersoft/lancering/campagne.md (post 5). Huisstijl van riddersoft/herroepingsknop/build.py.
+Prijzen van riddersoft.nl, gecontroleerd op 29 december 2026 (website is nu vanaf €895). Huisstijl van riddersoft/herroepingsknop/build.py.
 Gebruik: python3 build.py <map-met-node_modules> <uit.html>"""
 import sys, os
 src = open(os.path.join(os.path.dirname(__file__), "..", "herroepingsknop", "build.py")).read()
 exec(src.split("N = 10")[0])  # FACE, LOGO, CHECK, CSS
 
-rijen = [("Website", "vanaf", "€995", ""),
+rijen = [("Website", "vanaf", "€895", ""),
          ("3D-configurator", "vanaf", "€2.950", ""),
          ("Offerte-app met klantportaal", "vanaf", "€4.950", ""),
          ("Hosting en onderhoud", "vanaf", "€49", "per maand")]
