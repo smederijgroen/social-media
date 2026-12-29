@@ -38,7 +38,10 @@
     "beeld": "output/dvs-raster-haarlem-verhaal.jpg",
     "kanalen": "Instagram-verhaal 19:30 (hoogtepunt Projecten)",
     "verhaal": "Stalen deur met een vast deel ernaast, allebei met rookglas. In Haarlem. Bekijk meer op deurenvanstaal.com.",
-    "status": "concept, wacht op akkoord"
+    "status": "concept, wacht op akkoord",
+    "cms": {
+     "verhaal": "425c8080-22ea-4107-9be5-ae63fe7c748c"
+    }
    }
   ]
  },
@@ -85,7 +88,10 @@
     "beeld": "output/smederij-raster-3d-krullen-verhaal.jpg",
     "kanalen": "Instagram-verhaal 19:30 (hoogtepunt In 3D)",
     "verhaal": "Trapleuning met krullen, eerst bekeken in 3D. Stel je eigen leuning samen op smederijpapendrecht.nl.",
-    "status": "concept, wacht op akkoord"
+    "status": "concept, wacht op akkoord",
+    "cms": {
+     "verhaal": "350119c5-ef0d-4268-b187-6367edb89073"
+    }
    }
   ]
  },
@@ -98,7 +104,10 @@
     "beeld": "output/smederij-raster-hekje-trap-post.jpg",
     "kanalen": "Instagram 19:30 (past in hoogtepunt Trappen)",
     "instagram": "Een klein hekje, maar je loopt er elke dag langs.\n\nOnderaan deze houten trap maakten we een zwart stalen hekje met rechte spijlen. Het sluit aan op de houten trappaal. Boven, langs het trapgat, loopt een balustrade met dezelfde spijlen. Zo horen beneden en boven bij elkaar.\n\nHeb jij nog een open hoek bij de trap? Stuur ons een foto via smederijpapendrecht.nl.\n\n#balustrade #trap #staalenhout #maatwerk #smederijpapendrecht",
-    "status": "concept, wacht op akkoord"
+    "status": "concept, wacht op akkoord",
+    "cms": {
+     "feed": "a42000b7-8fc1-4dbd-b4b8-06466cf0495a"
+    }
    }
   ]
  },
@@ -111,7 +120,10 @@
     "beeld": "output/vistamont-dakterras-hoek-post.jpg",
     "kanalen": "Instagram 19:30",
     "instagram": "De lucht kleurt nog even mee en de kaarsen zijn aan.\n\nIn dit 3D-beeld loopt frameloos glas om de hoek van een dakterras. Er staan geen spijlen in de weg, dus vanaf de bank blijft de avondlucht gewoon in beeld.\n\nZit jij liever overdag of 's avonds op je dakterras? Teken je eigen glasbalustrade in 3D op vistamont.nl.\n\n#glasbalustrade #dakterras #frameloosglas #buitenleven #vistamont",
-    "status": "concept, wacht op akkoord"
+    "status": "concept, wacht op akkoord",
+    "cms": {
+     "feed": "2db9e8a7-5d3d-463a-8fd3-56703799e5ed"
+    }
    }
   ]
  },
@@ -124,7 +136,10 @@
     "beeld": "output/dvs-raster-hal-kamer-post.jpg",
     "kanalen": "Instagram 19:30 (past in hoogtepunt Projecten)",
     "instagram": "Je staat in de hal en kijkt zo de woonkamer in.\n\nIn deze woning maakten we een dubbele zwarte stalen deur met smalle bladen. Open heb je een brede doorgang. Dicht blijven warmte en geluid in de woonkamer, en het licht komt er nog steeds doorheen.\n\nWat zie jij nu als je in je hal staat: een dichte deur of je woonkamer? Meer voorbeelden vind je op deurenvanstaal.com.\n\n#stalendeuren #dubbeledeur #hal #visgraat #deurenvanstaal",
-    "status": "concept, wacht op akkoord"
+    "status": "concept, wacht op akkoord",
+    "cms": {
+     "feed": "fa1a6651-5878-4989-b81a-323a77220b84"
+    }
    }
   ]
  }
