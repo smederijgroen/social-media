@@ -1,6 +1,9 @@
 # RidderSoft: app van Stomphorst, laatste project, vakantie en Hair Invasion
 
-Status: concept, nog niet akkoord en niet ingepland (28 december 2026).
+Status: akkoord van Laurens op 28 december 2026 ("Ja, alles inplannen").
+- Deel 1 geplaatst op 29 december: https://www.instagram.com/reel/Dhh7FYoNLWL/ en https://www.facebook.com/reel/1168570605779230/ (met eerste reactie)
+- Deel 2 geplaatst op 29 december: https://www.linkedin.com/feed/update/urn:li:ugcPost:7543632587932626944/ (met eerste reactie)
+- Deel 3 en 4 ingepland op 30 december
 Bron: opdracht van Laurens op 28 december 2026. De website staat live op stomphorsttruckservice.nl in het Nederlands, Duits en Engels (gecontroleerd op 28 december).
 De schermen van de app zijn echt, lokaal gedraaid met een echt onderdeel uit het aanbod. De kapsalonschermen zijn echte RidderSoft-schermen met verzonnen voorbeeldgegevens. Het nieuwe kapsalonsysteem en de plugin zijn een plan en staan zo in de tekst.
 Bouwen: `riddersoft/stomphorst/` (film.py, film.js, carrousel.py, carrousel.js, vakantiepost.py, scenes.py).
