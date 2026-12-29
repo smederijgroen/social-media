@@ -28,7 +28,7 @@ vak = "".join(f'<li class="vol"><div class="plek">{V}</div>Vergeven</li>' for _ 
 html = (f'<section class="staal"><div class="top"><div class="merk">{LOGO}<span class="wm">Ridder<span>soft</span></span></div></div>'
         f'<h2 style="margin-top:56px">Nog {VRIJ} van de<br>{TOTAAL} plekken vrij<span class="cur"></span></h2>'
         f'<div class="kaart"><div class="wat">Uw WordPress-site als nieuw</div><ul class="vakken">{vak}</ul>'
-        f'<div class="bedrag"><b>€495</b><span>eenmalig, excl. btw<br>Na de vijfde klant €995</span></div></div>'
+        f'<div class="bedrag"><b>€495</b><span>eenmalig, excl. btw<br>Na de vijfde klant €795</span></div></div>'
         f'<p class="ex">Voor een bestaande WordPress-site tot 10 pagina\'s.</p>'
         f'<div class="voet"><div class="lijn"><i style="width:100%"></i></div><span>riddersoft.nl/wordpress-vernieuwen</span></div></section>')
 open(sys.argv[2], "w").write(f'<!doctype html><html lang="nl"><meta charset="utf-8"><style>{FACE}{CSS}{EXTRA}</style><body>{html}</body></html>')
