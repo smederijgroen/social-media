@@ -396,6 +396,7 @@ SHOTS.update({
     "N2": (1, [((2.55, -3.0, TV + 1.45), (-2.2, -1.6, TV + 0.45), 20)]),
     "N3": (1, [((-1.0, -8.6, 4.6), (-0.4, -1.0, TV + 0.75), 32)]),
     "N4": (1, [((-3.2, -0.5, TV + 1.55), (1.6, -4.4, TV + 0.35), 20)]),
+    "N6": (1, [((-4.6, -5.6, TV + 1.0), (0.6, -1.6, TV + 0.45), 30)]),   # hoek van het glas, op ooghoogte
 })
 nfr, keys = SHOTS[SHOT]
 tgt = bpy.data.objects.new("Doel", None); sc.collection.objects.link(tgt)
