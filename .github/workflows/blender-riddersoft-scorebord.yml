@@ -1,0 +1,28 @@
+# Rendert de RidderSoft-reel met het klapbord (blender/riddersoft_scorebord.py) in 20 stukken. Tekst en geluid komen er daarna op.
+name: Blender RidderSoft-scorebord
+on:
+  push:
+    paths: ['riddersoft/scorebord/render.json']
+permissions:
+  contents: read
+concurrency: blender-scorebord-${{ github.ref }}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        deel: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: pip install -q bpy==5.3.1 pillow
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null
+      - run: |
+          python blender/riddersoft_scorebord.py --beelden $(( ${{ matrix.deel }} * 30 ))-$(( ${{ matrix.deel }} * 30 + 29 )) --samples $(jq .samples riddersoft/scorebord/render.json) --out beelden
+          test "$(ls beelden | wc -l)" = 30
+      - uses: actions/upload-artifact@v4
+        with: { name: 'beelden-${{ matrix.deel }}', path: beelden/, retention-days: 3 }
