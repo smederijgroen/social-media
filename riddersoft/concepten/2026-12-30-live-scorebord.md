@@ -1,6 +1,6 @@
 # Live scorebord: reel (wo 30 december) en post (do 31 december)
 
-Status: CONCEPT, wacht op akkoord van Laurens. Niet plaatsen zonder zijn ja in de thread.
+Status: AKKOORD van Laurens op 29 december 22:56 (tekst, dag en kanalen). Klaargezet als twee eenmalige taken, nog niet geplaatst. Kijk voor plaatsen altijd eerst in de actiegeschiedenis van Windsor.
 Cijfers: riddersoft.nl, opgehaald 29 december 2026, periode 28 november t/m 25 december. Alleen Laurens' eigen bedrijven.
 
 # Reel, woensdag 30 december 17:30
