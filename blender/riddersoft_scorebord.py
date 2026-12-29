@@ -238,3 +238,5 @@ if __name__ == "__main__" and POST:
     raamloop(300)
     for naam_, X, Y, z in (("post", 1080, 1350, 2.66), ("google", 1200, 900, 4.55)):
         r.resolution_x, r.resolution_y = X, Y; r.resolution_percentage = int(arg("--pct", 100)); kijk((.10, -z, .02), (0, YB, 0), 50); r.filepath = f"{TMP}/{naam_}.jpg"; bpy.ops.render.render(write_still=True)
+if __name__ == "__main__" and "--googlebeeld" in av:   # stilstaand beeld uit de reel voor het Google-bericht
+    stel(200); raamloop(200); r.resolution_x, r.resolution_y = 1200, 900; kijk((.10, -4.55, .02), (0, YB, 0), 50); r.filepath = f"{TMP}/reel-google.jpg"; bpy.ops.render.render(write_still=True)
