@@ -2,7 +2,7 @@
 
 - Datum: di 12 januari 2027, LinkedIn 08:15, Google 12:00
 - Kanaal: LinkedIn (RidderSoft-pagina 147119137) en Google (locations/5967151594779911551); na akkoord via Windsor met eenmalige geplande taken
-- Status: concept, wacht op akkoord
+- Status: ingepland, akkoord van Laurens op 30 december 2026 (post, eerste reactie en Google)
 - Bron: web.dev/articles/lcp, een LCP van 2,5 seconden of minder is goed. Scanpagina gecontroleerd op 30 december 2026.
 - Beeld: output/riddersoft-laadtijd-test.jpg (1080x1350) en output/riddersoft-google/riddersoft-google-laadtijd-test.jpg (1200x900), gemaakt met riddersoft/laadtijd-test/build.py
 - Alt-tekst: Test in drie stappen: zet de wifi uit op uw telefoon, open uw eigen website en tel tot u kunt lezen wat u doet. Binnen 2,5 seconden noemt Google goed
