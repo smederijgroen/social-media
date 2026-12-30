@@ -1,7 +1,7 @@
 # RidderSoft Instagram, januari 2027: de 8 eigen posts
 
 - Plan: https://claude.ai/artifact/NLg7MdfHPpWN5ifZNQJUnB, akkoord van Laurens op 30 december 2026
-- Status: nummers 1, 3, 4, 5 en 8 zijn door Laurens goedgekeurd op 30 december 2026 en ingepland als eenmalige taken (alleen Instagram). Nummers 2, 6 en 7 zijn nog concept en niet ingepland.
+- Status: nummers 1, 3, 4, 5 en 8 zijn door Laurens goedgekeurd op 30 december 2026 en ingepland als eenmalige taken op Instagram. Op 30 december 22:39 zei Laurens ook ja op Facebook met eerste reactie; dat gaat vijf minuten later, zie onderaan. Nummers 2, 6 en 7 zijn nog concept en niet ingepland.
 - Account: ridder.soft (Windsor 17841438912096473)
 - Bronnen: cases en prijzen op riddersoft.nl, gecontroleerd 30 december 2026
 - Bouwen: riddersoft/instagram-januari/ (reel.py, reel.js, carrousels.py, carrousels.js)
@@ -116,3 +116,13 @@ Voor 8 januari, liefst binnen op woensdag 6 januari, ongeveer 20 seconden:
 Voor 28 januari, liefst binnen op maandag 25 januari, twee stukjes van 10 seconden:
 1. Op de telefoon een deur samenstellen in de configurator en de aanvraag versturen.
 2. Het computerscherm waarop die aanvraag binnenkomt. Gebruik een testaanvraag, zodat er geen klantgegevens in beeld komen.
+
+## Facebook: eerste reacties
+
+Pagina 1529995883535937, via Make-scenario 9448797, zelfde tekst en beeld als Instagram, vijf minuten later.
+
+- Nummer 1, 5 januari 17:35: Zo hebben we de mal getekend en gebouwd: https://riddersoft.nl/cases/laspaumellemal/
+- Nummer 3, 16 januari 10:05: De hele case van Bert Vos Auto's: https://riddersoft.nl/cases/bertvosautos/
+- Nummer 4, 21 januari 17:35: Alle prijzen, met wat er wel en niet in zit: https://riddersoft.nl/pakketten/
+- Nummer 5, 23 januari 10:05: Van 3D-model tot zaaglijst, zo maakten we dit terrarium: https://riddersoft.nl/cases/kameleon-terrarium/
+- Nummer 8, 30 januari 10:05: Hier vraagt u de gratis websitescan aan: https://riddersoft.nl/aanvraag-scan/
