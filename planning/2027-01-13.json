@@ -40,7 +40,10 @@
     "beeld": "output/dvs-raster-leuning-wadenoijen-verhaal.jpg",
     "kanalen": "Instagram-verhaal 19:30 (hoogtepunt Balustrades)",
     "verhaal": "Een stalen leuning die de trap volgt. In Wadenoijen. Bekijk meer op deurenvanstaal.com.",
-    "status": "concept, wacht op akkoord"
+    "status": "concept, wacht op akkoord",
+    "cms": {
+     "verhaal": "c93f8e92-68fe-492b-8012-5c77798e0e54"
+    }
    },
    {
     "merk": "RidderSoft",
@@ -110,7 +113,10 @@
     "beeld": "output/smederij-raster-museum-verhaal.jpg",
     "kanalen": "Instagram-verhaal 19:30 (hoogtepunt Smeedwerk)",
     "verhaal": "Slanke stalen afzetframes voor een museumzaal in Dordrecht. Bekijk het project op smederijpapendrecht.nl.",
-    "status": "concept, wacht op akkoord"
+    "status": "concept, wacht op akkoord",
+    "cms": {
+     "verhaal": "7c5500e8-6a95-4259-a921-a3545a43eae6"
+    }
    }
   ]
  },
@@ -123,7 +129,10 @@
     "beeld": "output/smederij-raster-kaarsenlamp-post.jpg",
     "kanalen": "Instagram 19:30 (past in hoogtepunt Smeedwerk)",
     "instagram": "Kaarslicht boven tafel, zonder dat je iets hoeft aan te steken.\n\nDeze stalen lamp hangt boven een eettafel. Op de balk staan kaarsen in verschillende hoogtes, met een lampje erin. Dus wel de sfeer, geen open vuur. We maken zo'n lamp op maat, passend bij de lengte van je tafel.\n\nHoe lang is jouw eettafel? Stuur ons een foto via smederijpapendrecht.nl.\n\n#smeedwerk #eettafel #lamp #maatwerk #smederijpapendrecht",
-    "status": "concept, wacht op akkoord"
+    "status": "concept, wacht op akkoord",
+    "cms": {
+     "feed": "be5855c6-53b6-4793-b984-2a5cbb666e53"
+    }
    }
   ]
  },
@@ -136,7 +145,10 @@
     "beeld": "output/vistamont-vide-overloop-post.jpg",
     "kanalen": "Instagram 19:30",
     "instagram": "Beneden schijnt de zon naar binnen. Boven geniet je gewoon mee.\n\nIn dit 3D-beeld staat frameloos glas langs de vide. Er zitten geen spijlen tussen, dus het licht komt tot op de overloop en je kijkt zo de woonkamer in.\n\nZou jij hier een leesstoel neerzetten of een bureau? Bekijk het glas op vistamont.nl.\n\n#glazenbalustrade #vide #overloop #interieur #vistamont",
-    "status": "concept, wacht op akkoord"
+    "status": "concept, wacht op akkoord",
+    "cms": {
+     "feed": "2347eb60-71bf-4de1-b777-e1783e395842"
+    }
    }
   ]
  },
@@ -149,7 +161,10 @@
     "beeld": "output/dvs-raster-ossenwaard-post.jpg",
     "kanalen": "Instagram 19:30 (past in hoogtepunt Taatsdeuren)",
     "instagram": "Een strakke deur onder een plafond dat niet helemaal recht loopt. Hoe los je dat op?\n\nIn Ossenwaard maakten we een stalen kozijn om de taatsdeur. Zo hangt de deur recht in zijn eigen kader. Het kozijn sluit aan op de stalen plinten, alles in Dark Bronze.\n\nIs jouw plafond recht? Stuur ons een foto van de opening via deurenvanstaal.com.\n\n#stalendeuren #taatsdeur #darkbronze #interieur #deurenvanstaal",
-    "status": "concept, wacht op akkoord"
+    "status": "concept, wacht op akkoord",
+    "cms": {
+     "feed": "4d61b865-5bd8-4773-b9bc-2dc4fcf6681c"
+    }
    }
   ]
  }
