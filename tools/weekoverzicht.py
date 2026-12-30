@@ -11,7 +11,7 @@ for d in dagen:
     rij += f'<h2>{d["dag"]}</h2><div class=r>'
     for p in d['posts']:
         rij += (f'<div class=k><img src="{(root / p["beeld"]).as_uri()}"><div><b>{p["merk"]}</b><h3>{html.escape(p["onderwerp"])}</h3>'
-                f'<p>{html.escape(p.get("linkedin") or p.get("instagram") or p.get("tiktok") or "").replace(chr(10), "<br>")}</p>{extra(p)}<small>{html.escape(p["kanalen"])}</small></div></div>')
+                f'<p>{html.escape(p.get("linkedin") or p.get("instagram") or p.get("tiktok") or p.get("verhaal") or "").replace(chr(10), "<br>")}</p>{extra(p)}<small>{html.escape(p["kanalen"])}</small></div></div>')
     rij += '</div>'
 css = '''body{margin:0;padding:36px;width:1008px;background:#f5f4f0;font:21px/1.4 Inter,Arial,sans-serif;color:#1d1d1b}
 h2{font:600 32px Georgia,serif;margin:26px 0 12px;border-bottom:2px solid #a8834a;padding-bottom:6px}
