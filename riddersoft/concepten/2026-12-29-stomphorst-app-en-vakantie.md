@@ -4,7 +4,7 @@ Status: akkoord van Laurens op 28 december 2026 ("Ja, alles inplannen").
 - Deel 1 geplaatst op 29 december: https://www.instagram.com/reel/Dhh7FYoNLWL/ en https://www.facebook.com/reel/1168570605779230/ (met eerste reactie)
 - Deel 2 geplaatst op 29 december: https://www.linkedin.com/feed/update/urn:li:ugcPost:7543632587932626944/ (met eerste reactie)
 - Deel 3 geplaatst op 30 december: https://www.linkedin.com/feed/update/urn:li:share:7543994489493721088/ (met eerste reactie)
-- Deel 4 ingepland op 30 december, 17:30
+- Deel 4 geplaatst op 30 december: https://www.instagram.com/reel/DhlFiXov3J2/ en https://www.facebook.com/reel/1727815292334366/ (met eerste reactie)
 Bron: opdracht van Laurens op 28 december 2026. De website staat live op stomphorsttruckservice.nl in het Nederlands, Duits en Engels (gecontroleerd op 28 december).
 De schermen van de app zijn echt, lokaal gedraaid met een echt onderdeel uit het aanbod. De kapsalonschermen zijn echte RidderSoft-schermen met verzonnen voorbeeldgegevens. Het nieuwe kapsalonsysteem en de plugin zijn een plan en staan zo in de tekst.
 Bouwen: `riddersoft/stomphorst/` (film.py, film.js, carrousel.py, carrousel.js, vakantiepost.py, scenes.py).
