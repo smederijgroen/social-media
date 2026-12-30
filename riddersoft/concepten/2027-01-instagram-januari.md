@@ -1,7 +1,7 @@
 # RidderSoft Instagram, januari 2027: de 8 eigen posts
 
 - Plan: https://claude.ai/artifact/NLg7MdfHPpWN5ifZNQJUnB, akkoord van Laurens op 30 december 2026
-- Status: concept. Laurens moet elke post nog goedkeuren. Niets hiervan is ingepland.
+- Status: nummers 1, 3, 4, 5 en 8 zijn door Laurens goedgekeurd op 30 december 2026 en ingepland als eenmalige taken (alleen Instagram). Nummers 2, 6 en 7 zijn nog concept en niet ingepland.
 - Account: ridder.soft (Windsor 17841438912096473)
 - Bronnen: cases en prijzen op riddersoft.nl, gecontroleerd 30 december 2026
 - Bouwen: riddersoft/instagram-januari/ (reel.py, reel.js, carrousels.py, carrousels.js)
