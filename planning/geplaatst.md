@@ -17,3 +17,5 @@ datum | soort | id | resultaat
 2026-12-29 | verhaal deurenvanstaal | 110671a7-9f39-47f9-aa0c-ec41db570846 | geplaatst, media 17926038597532449
 2026-12-29 | verhaal smederijpapendrecht | 54858fe5-98d6-4589-aa38-cf4d012042e3 | geplaatst, media 18065386682802993
 2026-12-30 | eerste reactie LinkedIn Smederij Papendrecht | 2026-12-30-smederij-linkedin | geplaatst, urn:li:comment:(urn:li:activity:7543996853319692288,7544005532341411840)
+2026-12-30 | verhaal smederijpapendrecht | bb3e5733-141f-4934-b225-3355b80115a2 | geplaatst, media 18141576136819908
+2026-12-30 | verhaal deurenvanstaal | 2e042457-4d58-4415-8612-8b904946ea29 | geplaatst, media 18126209297052107
