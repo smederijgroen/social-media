@@ -2,7 +2,7 @@
 
 - Datum: Woensdag 30 december 2026, 08:15
 - Kanaal: LinkedIn (Riddersoft-pagina); na akkoord plaatst Claude via Windsor met een eenmalige geplande taak
-- Status: akkoord van Laurens op 27 december 2026 ("Alles inplannen"); geplande taak plaatst via Windsor, met eerste reactie
+- Status: geplaatst op 30 december 2026, 08:16 (urn:li:share:7543937963118845952), met eerste reactie
 - Feiten: riddersoft/lancering/campagne.md (post 3 en blog 3) en de goedgekeurde plugin-tekst van 21 december
 - Beeld: output/riddersoft-vijf-vragen.jpg (1080x1350), gemaakt met riddersoft/jaarwisseling/build.py
 - Alt-tekst: RidderSoft: vijf vragen voor u een website laat maken
