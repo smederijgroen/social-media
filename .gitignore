@@ -4,3 +4,4 @@ node_modules/
 blender/render/
 .artifacts/
 .omslag-tmp/
+__pycache__/
