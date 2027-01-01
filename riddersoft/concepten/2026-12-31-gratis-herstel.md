@@ -2,7 +2,7 @@
 
 - Datum: Donderdag 31 december 2026, 10:00
 - Kanaal: LinkedIn (Riddersoft-pagina); na akkoord plaatst Claude via Windsor met een eenmalige geplande taak
-- Status: akkoord van Laurens op 27 december 2026 ("Alles inplannen"); geplande taak plaatst via Windsor, met eerste reactie
+- Status: niet geplaatst op de geplande tijd (gebruikslimiet van Claude); nieuwe datum voorgelegd aan Laurens op 1 januari 2027
 - Feiten: riddersoft/lancering/campagne.md (post 3 en blog 3) en de goedgekeurde plugin-tekst van 21 december
 - Beeld: output/riddersoft-gratis-herstel.jpg (1080x1350), gemaakt met riddersoft/jaarwisseling/build.py
 - Alt-tekst: RidderSoft: 12 maanden gratis herstel op wat wij bouwden
