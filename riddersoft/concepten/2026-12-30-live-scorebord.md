@@ -1,9 +1,9 @@
-# Live scorebord: reel (wo 30 december) en post (do 31 december)
+# Live scorebord: reel (wo 6 januari 2027) en post (niet geplaatst)
 
-Status: AKKOORD van Laurens op 29 december 22:56 (tekst, dag en kanalen). Klaargezet als twee eenmalige taken, nog niet geplaatst. Kijk voor plaatsen altijd eerst in de actiegeschiedenis van Windsor.
+Status: reel verzet naar woensdag 6 januari 2027 20:00 (keuze Laurens 1 januari), wacht op Allow. Post top 3 niet geplaatst: datum voorbij, tekst moet opnieuw en vraagt nieuw akkoord. Kijk voor plaatsen altijd eerst in de actiegeschiedenis van Windsor.
 Cijfers: riddersoft.nl, opgehaald 29 december 2026, periode 28 november t/m 25 december. Alleen Laurens' eigen bedrijven.
 
-# Reel, woensdag 30 december 17:30
+# Reel, woensdag 6 januari 2027 20:00
 
 ## Instagram (reel)
 
@@ -47,7 +47,7 @@ Het scorebord bekijken: https://riddersoft.nl
 
 Hoe vaak toont Google jouw website? Op riddersoft.nl staat nu een live scorebord met echte cijfers van websites die wij maakten. Deuren van Staal werd in 28 dagen 108.486 keer getoond. Het bord wordt elke ochtend bijgewerkt. Kijk wie er vandaag bovenaan staat.
 
-# Post, donderdag 31 december 14:00
+# Post, niet geplaatst (was donderdag 31 december 14:00)
 
 Alt-tekst: Stalen scorebord met klapcijfers. 1 Deuren van Staal 108.486, 2 Smederij Papendrecht 76.696, 3 RidderSoft 5.517 keer getoond in Google, 28 november t/m 25 december.
 
