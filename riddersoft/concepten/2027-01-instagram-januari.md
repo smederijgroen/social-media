@@ -9,6 +9,8 @@
 
 ## 1. Dinsdag 5 januari, 17:30, reel: lasmal
 
+Let op (2 januari 2027): op Instagram gaat deze reel via Riddersoft zelf, niet via Windsor. De eigen taak staat uit. Facebook om 17:35 blijft.
+
 Bestand: output/riddersoft-reel-lasmal.mp4, omslag output/riddersoft-reel-lasmal-cover.jpg
 
 Deze mal was in Nederland niet online te koop. Dus tekenden we hem zelf.
