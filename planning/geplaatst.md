@@ -28,3 +28,7 @@ datum | soort | id | resultaat
 2027-01-01 | verhaal Vistamont | a1633f3c-01ea-43af-8570-26268bc4a865 | geplaatst via Windsor, media-id 17971811720981899
 2027-01-01 | eerste reactie LinkedIn DVS | urn:li:share:7544721606435221504 | geplaatst, reactie 7544871831070220288
 2027-01-01 | eerste reactie LinkedIn Smederij | urn:li:share:7544721621220093953 | geplaatst, reactie 7544871836228960256
+2027-01-02 | verhaal DVS | 2dd0942f-5de7-4350-bc69-fedae526a0de | geplaatst via Windsor, media-id 17919230262579039
+2027-01-02 | verhaal Smederij | dcd2d445-e18b-49ca-89b8-acb9e3b66dae | geplaatst via Windsor, media-id 17932128489200452
+2027-01-02 | eerste reactie LinkedIn DVS | urn:li:share:7545083999329701888 | geplaatst, reactie 7545092942563053568
+2027-01-02 | eerste reactie LinkedIn Smederij | urn:li:share:7545084013368090624 | geplaatst, reactie 7545092947063521280
