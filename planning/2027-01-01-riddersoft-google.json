@@ -10,7 +10,7 @@
   "tekst": "Een goed en gezond 2027 gewenst. We hopen dat uw website dit jaar meer werk uit handen neemt en minder werk geeft. Plannen voor iets nieuws? De gratis scan laat zien waar u nu staat.",
   "knop": "LEARN_MORE",
   "link": "https://riddersoft.nl/aanvraag-scan/",
-  "status": "ingepland, akkoord van Laurens op 30 december 2026"
+  "status": "niet geplaatst, Laurens koos op 1 januari 2027 voor overslaan"
  },
  {
   "datum": "2027-01-02",
@@ -128,5 +128,31 @@
   "knop": "LEARN_MORE",
   "link": "https://riddersoft.nl/aanvraag-scan/",
   "status": "ingepland, akkoord van Laurens op 30 december 2026"
+ },
+ {
+  "datum": "2027-01-13",
+  "tijd": "12:00",
+  "merk": "RidderSoft",
+  "kanaal": "google",
+  "account": "locations/5967151594779911551",
+  "onderwerp": "Eén keer invoeren (LinkedIn 28 december)",
+  "beeld": "output/riddersoft-google/riddersoft-google-koppelingen.jpg",
+  "tekst": "Typt u dezelfde gegevens over van e-mail naar agenda en boekhouding? Dat kan in één keer goed. Wij koppelen wat nu los staat en spreken de prijs vooraf vast af. Op onze website ziet u wat er te koppelen is.",
+  "knop": "LEARN_MORE",
+  "link": "https://riddersoft.nl/koppelingen-en-integraties/",
+  "status": "ingepland, akkoord van Laurens op 2 januari 2027"
+ },
+ {
+  "datum": "2027-01-14",
+  "tijd": "12:00",
+  "merk": "RidderSoft",
+  "kanaal": "google",
+  "account": "locations/5967151594779911551",
+  "onderwerp": "Een pdf is geen e-factuur",
+  "beeld": "output/riddersoft-google/riddersoft-google-e-facturen.jpg",
+  "tekst": "Een factuur als pdf is nog geen e-factuur. Het kabinet wil dat bedrijven elkaar vanaf 1 juli 2030 e-facturen sturen. De wet ligt nog niet vast. Op onze website leest u wat er verandert en wat u nu al kunt nagaan bij uw boekhouder.",
+  "knop": "LEARN_MORE",
+  "link": "https://riddersoft.nl/kennisbank/e-facturen-verplicht-2030/",
+  "status": "ingepland, akkoord van Laurens op 2 januari 2027"
  }
 ]

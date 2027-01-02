@@ -2,7 +2,7 @@
 
 - Datum: do 14 januari 2027, LinkedIn 11:30, Google 12:00
 - Kanaal: LinkedIn (RidderSoft-pagina 147119137) en Google (locations/5967151594779911551); na akkoord via Windsor met eenmalige geplande taken
-- Status: concept, wacht op akkoord
+- Status: ingepland, akkoord van Laurens op 2 januari 2027
 - Bron: https://riddersoft.nl/kennisbank/e-facturen-verplicht-2030/ en rijksoverheid.nl, 11 september 2026 (kabinet kiest voor invoering e-facturatie). Beide gecontroleerd op 2 januari 2027.
 - Beeld: output/riddersoft-e-facturen.jpg (1080x1350) en output/riddersoft-google/riddersoft-google-e-facturen.jpg (1200x900), gemaakt met riddersoft/e-facturen/build.py
 - Alt-tekst: Een pdf is gemaakt om te lezen, een e-factuur leest het boekhoudprogramma zelf in. Plan van het kabinet: tussen bedrijven verplicht vanaf 1 juli 2030
