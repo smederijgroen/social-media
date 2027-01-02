@@ -50,7 +50,10 @@
     "beeld": "output/dvs-raster-streefkerk-verhaal.jpg",
     "kanalen": "Instagram-verhaal 19:30 (hoogtepunt Taatsdeuren)",
     "verhaal": "Zwarte stalen taatsdeur tussen eiken balken, in Streefkerk. Bekijk het project op deurenvanstaal.com.",
-    "status": "concept, wacht op akkoord"
+    "status": "concept, wacht op akkoord",
+    "cms": {
+     "verhaal": "f6159645-3293-4398-87a7-504b0a98cd67"
+    }
    }
   ]
  },
@@ -85,7 +88,10 @@
     "beeld": "output/dvs-raster-bogen-of-recht-verhaal.jpg",
     "kanalen": "Instagram-verhaal 19:30 (hoogtepunt Taatsdeuren)",
     "verhaal": "Bogen in het glas of liever rechte lijnen? Deze brede taatsdeur staat in Leidschendam. Meer op deurenvanstaal.com.",
-    "status": "concept, wacht op akkoord"
+    "status": "concept, wacht op akkoord",
+    "cms": {
+     "verhaal": "7c4b8278-3d06-4210-8937-dd210ae2a0ec"
+    }
    },
    {
     "merk": "Smederij Papendrecht",
@@ -93,7 +99,10 @@
     "beeld": "output/smederij-raster-spijlen-of-glas-verhaal.jpg",
     "kanalen": "Instagram-verhaal 19:30 (hoogtepunt Balustrades)",
     "verhaal": "Spijlen of glas langs je vide, wat kies jij? Stuur een foto van jouw vide via smederijpapendrecht.nl.",
-    "status": "concept, wacht op akkoord"
+    "status": "concept, wacht op akkoord",
+    "cms": {
+     "verhaal": "1ddfcb48-fc30-44b5-babe-35ec70669712"
+    }
    }
   ]
  },
@@ -106,7 +115,10 @@
     "beeld": "output/smederij-raster-3d-krullen-post.jpg",
     "kanalen": "Instagram 19:30 (past in hoogtepunt In 3D)",
     "instagram": "Eerst zien, dan pas smeden.\n\nDit is nog geen foto, maar een beeld uit onze 3D-configurator. Een zwarte leuning met rechte spijlen en krullen onder de handregel, langs een open trap. Je kiest het model en de kleur en ziet meteen hoe het langs je trap staat.\n\nKrullen of liever strak, wat past bij jouw trap? Stel je eigen leuning samen op smederijpapendrecht.nl.\n\n#trapleuning #smeedwerk #3dontwerp #maatwerk #smederijpapendrecht",
-    "status": "concept, wacht op akkoord"
+    "status": "concept, wacht op akkoord",
+    "cms": {
+     "feed": "00eec1f1-76e8-4a18-95d4-ccfa77a3137b"
+    }
    }
   ]
  },
@@ -119,7 +131,10 @@
     "beeld": "output/vistamont-vide-hoek-post.jpg",
     "kanalen": "Instagram 10:00",
     "instagram": "Een stoel bij de vide, en je kijkt zo door naar buiten.\n\nIn dit 3D-beeld loopt frameloos glas om de hoek van de vide. Er staan geen spijlen in de weg, dus je houdt zicht op de kamer beneden en op de bomen achter het raam.\n\nWat zou jij hier doen: lezen, koffie drinken of niks? Bekijk het glas op vistamont.nl.\n\n#glazenbalustrade #vide #frameloosglas #interieur #vistamont",
-    "status": "concept, wacht op akkoord"
+    "status": "concept, wacht op akkoord",
+    "cms": {
+     "feed": "daafa7e2-a820-4e8f-904b-cdfc7d8af9a5"
+    }
    }
   ]
  },
@@ -132,7 +147,10 @@
     "beeld": "output/dvs-raster-3d-ruiten-post.jpg",
     "kanalen": "Instagram 19:30 (past in hoogtepunt In 3D)",
     "instagram": "Deze deur staat alleen nog op het scherm.\n\nRuiten in zwart staal, met een smal zijlicht ernaast. In onze 3D-configurator kies je zelf het model en de kleur. Zo weet je hoe de deur eruitziet voordat wij beginnen met lassen.\n\nZou jij voor ruiten gaan of voor rechte vakken? Stel je eigen deur samen op deurenvanstaal.com.\n\n#stalendeuren #3dontwerp #zijlicht #interieur #deurenvanstaal",
-    "status": "concept, wacht op akkoord"
+    "status": "concept, wacht op akkoord",
+    "cms": {
+     "feed": "ee213ba5-ba37-4136-b415-5b9adfe6a2aa"
+    }
    }
   ]
  }
